@@ -37,6 +37,7 @@ let gfActive = false;
 gfToggle.addEventListener('click', () => {
     gfActive = !gfActive;
     gfToggle.classList.toggle('gf-active', gfActive);
+    gfToggle.setAttribute('aria-pressed', String(gfActive));
     gfDisclaimer.hidden = !gfActive;
     setGlutenFree(gfActive);
     if (gfActive) {
@@ -64,6 +65,7 @@ initFilters(
         });
         gfActive = false;
         gfToggle.classList.remove('gf-active');
+        gfToggle.setAttribute('aria-pressed', 'false');
         gfDisclaimer.hidden = true;
         document.getElementById('results').hidden = true;
     }
@@ -120,7 +122,7 @@ function buildResultCard(item, highlighted) {
 
     const macroRow = card.querySelector('.macros');
     [
-        { key: 'kcal',    fmt: v => v + ' kcal' },
+        { key: 'kcal',    fmt: v => String(v) }, // the label already says kcal
         { key: 'protein', fmt: v => v + 'g' },
         { key: 'carbs',   fmt: v => v + 'g' },
         { key: 'fat',     fmt: v => v + 'g' },

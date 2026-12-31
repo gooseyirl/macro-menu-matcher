@@ -1,3 +1,6 @@
+@font-face { font-family:"Fredoka"; font-style:normal; font-weight:600; font-display:swap; src:url("fonts/fredoka-600-latin.woff2") format("woff2"); }
+@font-face { font-family:"Nunito"; font-style:normal; font-weight:200 1000; font-display:swap; src:url("fonts/nunito-latin.woff2") format("woff2"); }
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -452,4 +455,56 @@ button {
     header h1 { font-size: 1.5rem; }
     .actions { flex-direction: column; }
     button { width: 100%; }
+}
+
+
+/* ── "Bright and friendly" design (Paul's pick, 2026-12-31): warm colours, one colour per macro ── */
+body { font-size: 18px; line-height: 1.6; }
+.subtitle { font-size: 1.05rem; }
+.chain-checkbox-label { font-size: 0.95rem; }
+.slider-min-label, .slider-max-label { font-size: 0.8rem; }
+.macro-pill .label { font-size: 0.72rem; }
+.gf-disclaimer { font-size: 0.95rem; }
+
+:root { --bg:#fff7ef; --surface:#fff; --border:#f0dcc8; --text:#2a1f1a; --text-secondary:#5e4b40;
+  --accent:#c2410c; --accent-hover:#9a3412; --radius:22px; --shadow:0 4px 0 #f0dcc8; }
+body { font-family:"Nunito","Segoe UI",system-ui,sans-serif; }
+header h1 { font-family:"Fredoka","Nunito",sans-serif; font-size:2.6rem; font-weight:600; color:#c2410c; }
+header h1::before { content:"🍔 " / ""; }
+.restaurant-filter, .filter-card, .result-item { border:2px solid var(--border); }
+.filter-card[data-macro="kcal"]    { --accent:#c2410c; --tint:#ffedd5; }
+.filter-card[data-macro="protein"] { --accent:#1d4ed8; --tint:#dbeafe; }
+.filter-card[data-macro="carbs"]   { --accent:#854d0e; --tint:#fef3c7; }
+.filter-card[data-macro="fat"]     { --accent:#be185d; --tint:#fce7f3; }
+.filter-card[data-macro="fibre"]   { --accent:#15803d; --tint:#dcfce7; }
+.filter-card .card-header h2::before { content:""; display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--accent); margin-right:8px; vertical-align:middle; }
+.filter-card.active { background:var(--tint); border-color:var(--accent); box-shadow:0 4px 0 var(--accent); }
+.filter-card h2 { font-family:"Fredoka",sans-serif; font-weight:600; font-size:1.15rem; }
+.chain-checkbox-label { border:2px solid var(--border); border-radius:999px; background:#fff; font-weight:700; }
+.chain-checkbox-label.checked { background:#ffedd5; border-color:#c2410c; color:#9a3412; }
+.chain-checkbox-label.checked::before { content:"✓"; }
+.mode-toggle { border-radius:999px; border:2px solid var(--border); } .mode-btn { border-radius:999px; }
+.slider { height:8px; border-radius:999px; } .slider::-webkit-slider-thumb { width:26px; height:26px; border:4px solid #fff; }
+.slider-min-label,.slider-max-label { color:var(--text-secondary); }
+.slider-value { font-family:"Fredoka",sans-serif; font-size:1.4rem; }
+#search-btn { border-radius:999px; box-shadow:0 4px 0 #7c2d12; font-family:"Fredoka",sans-serif; font-size:1.15rem; }
+#search-btn:disabled { box-shadow:none; background:#f0dcc8; color:#5e4b40; }
+#clear-btn { border-radius:999px; border:2px solid var(--border); }
+.chain-group h3 { font-family:"Fredoka",sans-serif; font-size:1rem; color:#9a3412; letter-spacing:.04em; }
+.result-item .item-name { font-family:"Fredoka",sans-serif; font-weight:600; font-size:1.1rem; }
+.macro-pill { border-radius:14px; background:#fff7ef; }
+.macro-pill:nth-child(1){ --c:#c2410c; --t:#ffedd5 } .macro-pill:nth-child(2){ --c:#1d4ed8; --t:#dbeafe }
+.macro-pill:nth-child(3){ --c:#854d0e; --t:#fef3c7 } .macro-pill:nth-child(4){ --c:#be185d; --t:#fce7f3 } .macro-pill:nth-child(5){ --c:#15803d; --t:#dcfce7 }
+.macro-pill.highlighted { background:var(--t); box-shadow:inset 0 0 0 2px var(--c); } .macro-pill.highlighted .value { color:var(--c); }
+.site-footer { color:var(--text-secondary); border-color:var(--border); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; } }
+
+/* Phone: keep the five macros on one row */
+@media (max-width: 480px) {
+    .macros { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; }
+    .macro-pill { min-width:0; padding:6px 2px; }
+    .macro-pill .value { font-size:.85rem; }
+    .macro-pill .label { font-size:.62rem; letter-spacing:0; }
 }
