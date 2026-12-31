@@ -28,13 +28,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install headless browser driver
-        # McDonald's needs a real browser; the runner's Google Chrome is used.
-        run: npm install --no-save --no-package-lock playwright-core@1
-
       - name: Fetch menus and update data.js
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/menus/update.mjs
 
       - name: Check data.js still loads

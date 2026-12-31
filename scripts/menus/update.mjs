@@ -19,11 +19,10 @@ import { cleanName, num } from './lib.mjs';
 import * as burgerking from './sources/burgerking.mjs';
 import * as kfc from './sources/kfc.mjs';
 import * as leon from './sources/leon.mjs';
-import * as mcdonalds from './sources/mcdonalds.mjs';
 import * as nandos from './sources/nandos.mjs';
 import * as supermacs from './sources/supermacs.mjs';
 
-const SOURCES = [mcdonalds, burgerking, kfc, nandos, supermacs, leon];
+const SOURCES = [burgerking, kfc, nandos, supermacs, leon];
 const MIN_ITEMS = 5;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');

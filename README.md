@@ -44,13 +44,38 @@ const menuData = [
 
 ## Refreshing nutritional data
 
+### Automatic (every night)
+
+The **Update menus** workflow (`.github/workflows/update-menus.yml`) runs every
+night at 03:17 UTC. It fetches the current menu and nutrition for each chain
+below straight from the chain's own website, rewrites that chain's items in
+`data.js` and commits to `main` if anything changed (GitHub Pages then
+redeploys). Run it by hand from the Actions tab with "Run workflow".
+
+| Restaurant | Source the script reads |
+|---|---|
+| Burger King | burgerking.ie's public menu CMS (Sanity, `prod_bk_ie`), only items on the live "BK Menu" |
+| KFC | the table embedded in https://www.kfc.ie/nutrition-allergens (no fibre published, shown as "–") |
+| Leon | leon.co's public menu CMS (Sanity), only items linked from a current menu |
+| Nando's | https://www.nandos.ie/food/menu/ page data (drinks left out) |
+| Supermac's | the tables on https://supermacs.ie/nutritional-information/ |
+
+Rules (`scripts/menus/update.mjs`):
+
+- If a chain's fetch fails or returns fewer than 5 usable items, its old items are kept and the run summary shows ❌.
+- Items under 10 kcal (water, diet drinks) are left out, and so is any item whose protein, carbs and fat don't roughly add up to its calories (bad data on the source).
+- `glutenFree` comes from the chain's allergen data where it has it (KFC, Leon, Nando's), otherwise it is carried over from the previous entry of the same name, else `false`.
+- Every run writes a results table to the workflow's summary page.
+
+Test locally with `node scripts/menus/update.mjs --dry-run` (or `--only=KFC`).
+
 ### McDonald's (semi-automated)
 
 McDonald's uses Akamai bot protection, so their API cannot be called from scripts directly. Use the browser console approach:
 
 **Step 1 — Fetch raw data (in-browser)**
 
-1. Open [mcdonalds.com/ie/en-ie/eat/nutrition-calculator.html](https://www.mcdonalds.com/ie/en-ie/eat/nutrition-calculator.html) in Chrome
+1. Open [mcdonalds.com/ie/en-ie/good-to-know/nutrition-calculator.html](https://www.mcdonalds.com/ie/en-ie/good-to-know/nutrition-calculator.html) in Chrome
 2. Open DevTools → Console
 3. Paste and run `scripts/fetch-mcdonalds.js`
 4. The script downloads `mcdonalds-raw.json` to your Downloads folder
@@ -64,22 +89,17 @@ node scripts/build-mcdonalds-data.js --write          # overwrite data.js
 
 ---
 
-### All other restaurants (manual)
+### Other restaurants (manual, for now)
 
-For each restaurant, visit their nutrition page, find the items currently in `data.js`, and update the values. Add any notable new items.
+These publish nutrition only as PDFs or behind bot protection, so they are not in the nightly run yet.
 
 | Restaurant | Nutrition page |
 |---|---|
-| Burger King | https://www.burgerking.ie/nutrition |
-| Domino's | https://www.dominos.ie/pages/nutrition |
-| Five Guys | https://www.fiveguys.co.uk/nutritional-information |
-| KFC | https://www.kfc.ie/nutrition |
-| Leon | https://leon.co/nutrition |
-| Nando's | https://www.nandos.ie/food/nutrition |
-| Pret a Manger | https://www.pret.com/en-IE/nutritional-information |
-| Shake Shack | https://www.shakeshack.com/nutrition |
+| Domino's | https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition (PDFs) |
+| Five Guys | https://www.fiveguys.co.uk/nutritional-allergy-information/ (PDF) |
+| Pret a Manger | https://www.pret.com/en-IE/our-menu (PDF menu) |
+| Shake Shack | https://www.shakeshack.co.uk/menu/allergen-information/ (PDFs) |
 | Subway | https://www.subway.com/en-IE |
-| Supermac's | https://www.supermacs.ie/nutrition |
 
 **Manual update process:**
 
@@ -96,7 +116,7 @@ For each restaurant, visit their nutrition page, find the items currently in `da
 1. Visit the restaurant's official nutrition/allergen page
 2. Add entries to `data.js` — keep the chain name consistent across all items
 3. Add the restaurant to the table above in this README
-4. If the chain has a scriptable API, consider adding a fetch script under `scripts/`
+4. If the chain has a scriptable source, add a fetcher in `scripts/menus/sources/` (export `chain`, `source`, `fetchItems()`) and list it in `SOURCES` in `scripts/menus/update.mjs`
 5. Bump the version in `version.js` (minor bump for new restaurant, patch for data corrections)
 
 ---
@@ -125,7 +145,10 @@ macro-menu-matcher/
 ├── app.js              # Main page JS
 ├── gluten-free.js      # Gluten-free page JS
 ├── version.js          # Version string
+├── .github/workflows/update-menus.yml  # nightly menu update
 └── scripts/
+    ├── menus/update.mjs          # nightly updater (fetch, check, rewrite data.js)
+    ├── menus/sources/*.mjs       # one fetcher per chain
     ├── fetch-mcdonalds.js        # Browser console script — downloads raw McDonald's data
     └── build-mcdonalds-data.js   # Node.js — converts raw JSON, updates data.js
 ```
