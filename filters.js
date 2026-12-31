@@ -98,6 +98,7 @@ function applyFilters(items) {
         macros.every(m => {
             const { mode, value } = filterState[m];
             if (value === null) return true;
+            if (item[m] === null || item[m] === undefined) return false; // not published
             return mode === 'min' ? item[m] >= value : item[m] <= value;
         })
     );

@@ -1,0 +1,53 @@
+name: Update menus
+
+# Every night: fetch each restaurant's menu and nutrition from its own website
+# and commit data.js if anything changed (GitHub Pages then redeploys).
+on:
+  schedule:
+    - cron: '17 3 * * *' # 03:17 UTC, every night
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/menus/**', '.github/workflows/update-menus.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-menus-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install headless browser driver
+        # McDonald's needs a real browser; the runner's Google Chrome is used.
+        run: npm install --no-save --no-package-lock playwright-core@1
+
+      - name: Fetch menus and update data.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/menus/update.mjs
+
+      - name: Check data.js still loads
+        run: node -e "const vm=require('vm');const c={};vm.runInNewContext(require('fs').readFileSync('data.js','utf8')+';this.n=menuData.length',c);if(!(c.n>50))process.exit(1);console.log(c.n+' items')"
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data.js; then
+            echo "No menu changes tonight."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          git commit -m "[Data] Nightly menu update $(date -u +%Y-%m-%d)"
+          git push
