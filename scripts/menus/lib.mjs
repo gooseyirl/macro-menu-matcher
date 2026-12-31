@@ -3,12 +3,25 @@
 export const UA =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
+// fetch with 3 tries (a site's brief 5xx or a network blip shouldn't cost a night)
+export async function fetchRetry(url, options = {}, tries = 3) {
+    for (let i = 1; ; i++) {
+        try {
+            const res = await fetch(url, { ...options, signal: AbortSignal.timeout(options.timeout ?? 60_000) });
+            if (res.status >= 500 && i < tries) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+            return res;
+        } catch (err) {
+            if (i >= tries || /for http/.test(err.message)) throw err;
+            await new Promise(r => setTimeout(r, 10_000 * i));
+        }
+    }
+}
+
 export async function get(url, { json = false, headers = {} } = {}) {
-    const res = await fetch(url, {
+    const res = await fetchRetry(url, {
         headers: { 'User-Agent': UA, 'Accept-Language': 'en-IE,en;q=0.9', ...headers },
-        signal: AbortSignal.timeout(60_000),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return json ? res.json() : res.text();
 }
 
@@ -54,11 +67,7 @@ export function decodeHtml(s) {
 // pdftotext from poppler-utils). Pages are separated by "\f".
 export async function pdfText(url) {
     const { execFileSync } = await import('node:child_process');
-    const res = await fetch(url, {
-        headers: { 'User-Agent': UA },
-        signal: AbortSignal.timeout(120_000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    const res = await fetchRetry(url, { headers: { 'User-Agent': UA }, timeout: 120_000 });
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.subarray(0, 5).toString() !== '%PDF-') throw new Error(`not a PDF: ${url}`);
     return execFileSync('pdftotext', ['-layout', '-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();

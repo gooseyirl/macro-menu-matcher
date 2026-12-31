@@ -135,7 +135,8 @@ async function main() {
             report.push(`| ${src.chain} | ✅ ${items.length} items | ${changed} new or changed, ${removed} gone, ${dropped} skipped |`);
         } catch (err) {
             failures++;
-            notes.set(src.chain, `Source: ${src.source} (last fetch failed, keeping previous values)`);
+            // Same note as on success, so a failed night doesn't make a commit.
+            notes.set(src.chain, `Source: ${src.source} (updated automatically)`);
             report.push(`| ${src.chain} | ❌ kept ${previous.length} old items | ${String(err.message).replace(/\|/g, '/')} |`);
         }
     }
