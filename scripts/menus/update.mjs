@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+// Nightly menu update: fetches each restaurant's current menu and nutrition
+// from its own website and rewrites data.js.
+//
+//   node scripts/menus/update.mjs            # fetch and write data.js
+//   node scripts/menus/update.mjs --dry-run  # fetch and report only
+//   node scripts/menus/update.mjs --only=KFC # one chain
+//
+// A chain whose fetch fails, or returns too few sensible items, keeps the
+// items it already has in data.js. Chains with no fetcher yet are kept as is.
+// Writes a Markdown report to $GITHUB_STEP_SUMMARY when set.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { cleanName, num } from './lib.mjs';
+
+import * as burgerking from './sources/burgerking.mjs';
+import * as kfc from './sources/kfc.mjs';
+import * as leon from './sources/leon.mjs';
+import * as nandos from './sources/nandos.mjs';
+import * as supermacs from './sources/supermacs.mjs';
+
+const SOURCES = [burgerking, kfc, nandos, supermacs, leon];
+const MIN_ITEMS = 5;
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const dataPath = path.join(root, 'data.js');
+const args = process.argv.slice(2);
+const dryRun = args.includes('--dry-run');
+const only = args.find(a => a.startsWith('--only='))?.slice(7);
+
+function loadData() {
+    const ctx = {};
+    vm.runInNewContext(fs.readFileSync(dataPath, 'utf8') + '\nthis.menuData = menuData;', ctx);
+    return ctx.menuData;
+}
+
+const r1 = v => Math.round(v * 10) / 10;
+
+// Turns raw fetched rows into clean items, dropping anything that doesn't add up.
+export function normalise(rows, previous) {
+    const prevGf = new Map(previous.map(p => [p.item.toLowerCase(), p.glutenFree]));
+    const out = [];
+    const names = new Set();
+    let dropped = 0;
+    for (const row of rows) {
+        if (!row?.item) { dropped++; continue; }
+        const item = cleanName(row.item);
+        const kcal = num(row.kcal);
+        const protein = num(row.protein);
+        const carbs = num(row.carbs);
+        let fat = num(row.fat);
+        const fibre = num(row.fibre);
+        if (!item || [kcal, protein, carbs, fat].some(v => v === null || v < 0)) { dropped++; continue; }
+        if (kcal < 10) continue; // water, diet drinks, black coffee
+        // Some CMS entries hold "energy from fat" (kcal) in the fat field.
+        if (fat * 9 > kcal * 1.3 && Math.abs(4 * protein + 4 * carbs + fat - kcal) < kcal * 0.25) fat /= 9;
+        // Energy check: macros must roughly explain the calories.
+        const est = 4 * protein + 4 * carbs + 9 * fat;
+        if (kcal >= 50 && (est < kcal * 0.6 || est > kcal * 1.4)) { dropped++; continue; }
+        const key = item.toLowerCase();
+        if (names.has(key)) continue;
+        names.add(key);
+        out.push({
+            item,
+            kcal: Math.round(kcal),
+            protein: r1(protein),
+            carbs: r1(carbs),
+            fat: r1(fat),
+            fibre: fibre === null ? null : r1(fibre),
+            glutenFree: typeof row.glutenFree === 'boolean' ? row.glutenFree : (prevGf.get(key) ?? false),
+        });
+    }
+    out.sort((a, b) => a.item.localeCompare(b.item));
+    return { items: out, dropped };
+}
+
+function render(chains) {
+    const lines = [
+        '// Nutritional data for fast food menu items.',
+        '// All values per serving, from each chain\'s own website.',
+        '// Fields: kcal, protein (g), carbs (g), fat (g), fibre (g, null = not published)',
+        '// glutenFree: true = no gluten-containing ingredients per official allergen info.',
+        '//             Does NOT mean certified GF — cross-contamination risk always exists',
+        '//             in fast food kitchens.',
+        '//',
+        '// Chains with a fetcher in scripts/menus/sources/ are rewritten every night by',
+        '// the "Update menus" workflow (node scripts/menus/update.mjs). Edit the others by hand.',
+        '',
+        'const menuData = [',
+    ];
+    for (const { chain, note, items } of chains) {
+        lines.push(`    // ── ${chain} ${'─'.repeat(Math.max(3, 70 - chain.length))}`);
+        if (note) lines.push(`    // ${note}`);
+        for (const it of items) {
+            const f = k => (it[k] === null || it[k] === undefined ? 'null' : String(it[k]));
+            lines.push(
+                `    { chain: ${JSON.stringify(chain)}, item: ${JSON.stringify(it.item)}, ` +
+                `kcal: ${f('kcal')}, protein: ${f('protein')}, carbs: ${f('carbs')}, ` +
+                `fat: ${f('fat')}, fibre: ${f('fibre')}, glutenFree: ${it.glutenFree ? 'true' : 'false'} },`
+            );
+        }
+        lines.push('');
+    }
+    if (lines.at(-1) === '') lines.pop();
+    lines.push('];', '');
+    return lines.join('\n');
+}
+
+async function main() {
+    const data = loadData();
+    const chainOrder = [...new Set(data.map(d => d.chain))];
+    const byChain = new Map(chainOrder.map(c => [c, data.filter(d => d.chain === c)]));
+    const notes = new Map();
+    const report = [];
+    let failures = 0;
+
+    for (const src of SOURCES) {
+        if (only && src.chain !== only) continue;
+        const previous = byChain.get(src.chain) || [];
+        try {
+            const rows = await src.fetchItems();
+            const { items, dropped } = normalise(rows, previous);
+            if (items.length < MIN_ITEMS) throw new Error(`only ${items.length} usable items (of ${rows.length})`);
+            const before = new Map(previous.map(p => [p.item, JSON.stringify(p)]));
+            const changed = items.filter(i => before.get(i.item) !== JSON.stringify({ chain: src.chain, ...i })).length;
+            const removed = previous.filter(p => !items.some(i => i.item === p.item)).length;
+            byChain.set(src.chain, items.map(i => ({ chain: src.chain, ...i })));
+            if (!chainOrder.includes(src.chain)) chainOrder.push(src.chain);
+            notes.set(src.chain, `Source: ${src.source} (updated automatically)`);
+            report.push(`| ${src.chain} | ✅ ${items.length} items | ${changed} new or changed, ${removed} gone, ${dropped} skipped |`);
+        } catch (err) {
+            failures++;
+            notes.set(src.chain, `Source: ${src.source} (last fetch failed, keeping previous values)`);
+            report.push(`| ${src.chain} | ❌ kept ${previous.length} old items | ${String(err.message).replace(/\|/g, '/')} |`);
+        }
+    }
+
+    const fetched = new Set(SOURCES.map(s => s.chain));
+    for (const c of chainOrder) {
+        if (!fetched.has(c)) report.push(`| ${c} | ✋ manual | no fetcher yet, ${byChain.get(c).length} items kept |`);
+    }
+
+    const out = render(chainOrder.map(c => ({
+        chain: c,
+        note: notes.get(c) ?? 'Updated by hand (no automatic source yet)',
+        items: byChain.get(c).map(({ chain, ...rest }) => rest),
+    })));
+
+    const summary = ['| Restaurant | Result | Details |', '|---|---|---|', ...report].join('\n');
+    console.log(summary);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+        fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Menu update\n\n${summary}\n`);
+    }
+    if (!dryRun) fs.writeFileSync(dataPath, out);
+    // Fail the run only when every fetcher failed (something is badly wrong).
+    if (failures && failures === SOURCES.filter(s => !only || s.chain === only).length) process.exit(1);
+}
+
+main();

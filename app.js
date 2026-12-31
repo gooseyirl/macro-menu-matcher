@@ -115,7 +115,8 @@ function buildResultCard(item, highlighted) {
     const card = document.createElement('div');
     card.className = 'result-item';
 
-    card.innerHTML = `<div class="item-name">${item.item}</div><div class="macros"></div>`;
+    card.innerHTML = `<div class="item-name"></div><div class="macros"></div>`;
+    card.querySelector('.item-name').textContent = item.item; // names come from chain websites
 
     const macroRow = card.querySelector('.macros');
     [
@@ -127,7 +128,8 @@ function buildResultCard(item, highlighted) {
     ].forEach(({ key, fmt }) => {
         const pill = document.createElement('div');
         pill.className = 'macro-pill' + (highlighted.has(key) ? ' highlighted' : '');
-        pill.innerHTML = `<span class="value">${fmt(item[key])}</span><span class="label">${key}</span>`;
+        const v = item[key];
+        pill.innerHTML = `<span class="value">${v === null || v === undefined ? '–' : fmt(v)}</span><span class="label">${key}</span>`;
         macroRow.appendChild(pill);
     });
 
