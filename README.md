@@ -59,12 +59,16 @@ redeploys). Run it by hand from the Actions tab with "Run workflow".
 | Leon | leon.co's public menu CMS (Sanity), only items linked from a current menu |
 | Nando's | https://www.nandos.ie/food/menu/ page data (drinks left out) |
 | Supermac's | the tables on https://supermacs.ie/nutritional-information/ |
+| Five Guys | the EU/Ireland nutrition PDF linked from https://www.fiveguys.co.uk/nutritional-allergy-information/; burgers are built from its parts (bun, patties, cheese, bacon), toppings left out |
+| Domino's | the two nutrition PDFs on https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition; pizzas per slice (Medium and Large, classic and thin & crispy, standard mozzarella), gluten-free and Cheeky Little pizzas, sides and desserts |
+
+PDFs are read with `pdftotext -layout` (poppler-utils, installed by the workflow).
 
 Rules (`scripts/menus/update.mjs`):
 
 - If a chain's fetch fails or returns fewer than 5 usable items, its old items are kept and the run summary shows ❌.
 - Items under 10 kcal (water, diet drinks) are left out, and so is any item whose protein, carbs and fat don't roughly add up to its calories (bad data on the source).
-- `glutenFree` comes from the chain's allergen data where it has it (KFC, Leon, Nando's), otherwise it is carried over from the previous entry of the same name, else `false`.
+- `glutenFree` comes from the chain's allergen data where it has it (KFC, Leon, Nando's, Domino's GF bases), otherwise it is carried over from the previous entry of the same name, else `false`.
 - Every run writes a results table to the workflow's summary page.
 
 Test locally with `node scripts/menus/update.mjs --dry-run` (or `--only=KFC`).
@@ -91,15 +95,13 @@ node scripts/build-mcdonalds-data.js --write          # overwrite data.js
 
 ### Other restaurants (manual, for now)
 
-These publish nutrition only as PDFs or behind bot protection, so they are not in the nightly run yet.
+These can't be read by the nightly run:
 
-| Restaurant | Nutrition page |
-|---|---|
-| Domino's | https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition (PDFs) |
-| Five Guys | https://www.fiveguys.co.uk/nutritional-allergy-information/ (PDF) |
-| Pret a Manger | https://www.pret.com/en-IE/our-menu (PDF menu) |
-| Shake Shack | https://www.shakeshack.co.uk/menu/allergen-information/ (PDFs) |
-| Subway | https://www.subway.com/en-IE |
+| Restaurant | Nutrition page | Why not automatic |
+|---|---|---|
+| Pret a Manger | https://www.pret.com/en-IE/our-menu | Pret Ireland publishes only an allergen guide and a menu, no macros |
+| Shake Shack | https://www.shakeshack.co.uk/menu/allergen-information/ | the site and its PDFs refuse GitHub's servers (403) |
+| Subway | https://www.subway.com/en-ie/menunutrition/nutrition | the site doesn't answer GitHub's servers, and Ireland only has an allergen PDF |
 
 **Manual update process:**
 

@@ -49,3 +49,26 @@ export function decodeHtml(s) {
         .replace(/\s+/g, ' ')
         .trim();
 }
+
+// Downloads a PDF and returns its text laid out like the page (needs
+// pdftotext from poppler-utils). Pages are separated by "\f".
+export async function pdfText(url) {
+    const { execFileSync } = await import('node:child_process');
+    const res = await fetch(url, {
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(120_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.subarray(0, 5).toString() !== '%PDF-') throw new Error(`not a PDF: ${url}`);
+    return execFileSync('pdftotext', ['-layout', '-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
+}
+
+// Numbers at the end of a text line: "Reg FRIES  4670 1122 66 ..." -> { label, nums }
+const NUM = String.raw`(?:<\s?)?\d+(?:\.\d+)?`;
+export function splitRow(line) {
+    const m = line.match(new RegExp(String.raw`^\s*(.*?\S)?\s+((?:${NUM}\s+)*${NUM})\s*$`));
+    if (!m) return null;
+    const nums = m[2].replace(/<\s+/g, '<').trim().split(/\s+/);
+    return { label: (m[1] || '').trim(), nums };
+}
