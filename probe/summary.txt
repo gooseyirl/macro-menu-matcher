@@ -10,3 +10,9 @@ pdf2-Ireland_Ingredients_List_11.11.2026_V1__1_.pdf 200 1793230 application/pdf
 pdf3-Pret_Irish_Menu_November.pdf 200 448888692 application/pdf
 pdf4-EURO-FGI-FOH12-Nutritional-information-EN-V091025-combined.pdf 200 1081221 application/pdf
 pdf5-FGUK_FOH_allergen_ingredient_nutrition_MM_shake_DIGITAL_2026.pdf 200 509113 application/pdf
+subway-allergen.pdf 000 0 
+shake-core.pdf 403 4552 text/html; charset=UTF-8
+shake-lto.pdf 403 4552 text/html; charset=UTF-8
+subway-menu.html 000 0 
+fail shake-core.pdf
+fail shake-lto.pdf
