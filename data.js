@@ -10,7 +10,7 @@
 
 const menuData = [
     // ── McDonald's ────────────────────────────────────────────────────────────
-    // Source: https://www.mcdonalds.com/ie/en-ie/good-to-know/nutrition-calculator.html (last fetch failed, keeping previous values)
+    // Updated by hand (no automatic source yet)
     { chain: "McDonald's", item: "Big Mac", kcal: 508, protein: 25, carbs: 43, fat: 25, fibre: 3, glutenFree: false },
     { chain: "McDonald's", item: "Quarter Pounder with Cheese", kcal: 510, protein: 31, carbs: 40, fat: 25, fibre: 3, glutenFree: false },
     { chain: "McDonald's", item: "McChicken Sandwich", kcal: 388, protein: 19, carbs: 41, fat: 16, fibre: 2, glutenFree: false },
