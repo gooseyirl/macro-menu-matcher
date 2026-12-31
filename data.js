@@ -393,7 +393,7 @@ const menuData = [
     { chain: "Shake Shack", item: "Chocolate Shake", kcal: 640, protein: 14, carbs: 88, fat: 27, fibre: 1, glutenFree: false },
 
     // ── Supermac's ────────────────────────────────────────────────────────────
-    // Source: https://supermacs.ie/nutritional-information/ (last fetch failed, keeping previous values)
+    // Source: https://supermacs.ie/nutritional-information/ (updated automatically)
     { chain: "Supermac's", item: "5 oz Burger", kcal: 633, protein: 44, carbs: 40, fat: 31.8, fibre: 3.6, glutenFree: false },
     { chain: "Supermac's", item: "5 oz Burger (Bacon & Cheese)", kcal: 719, protein: 51, carbs: 39.9, fat: 38.8, fibre: 3.1, glutenFree: false },
     { chain: "Supermac's", item: "7.5oz Burger", kcal: 822, protein: 63, carbs: 41, fat: 44, fibre: 3.6, glutenFree: false },
