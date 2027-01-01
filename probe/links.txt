@@ -1,0 +1,78 @@
+BK keys ["description","allergens","_type","imageDescription","region","_updatedAt","name","nutrition","_system","_createdAt","lastSyncTime","menuItemId","internalName","nutritionWithModifiers","_id","_rev","vendorConfigs","image","showInStaticMenu"]
+BK {"id":"03cdca58-5b10-480f-a5df-04c4813430eb","name":{"_type":"localeString","en":"Bacon Caesar Crispy Chicken"},"internalName":"Bacon Caesar Crispy Chicken"}
+BK keys ["allergens","name","nutrition","nutritionWithModifiers","vendorConfigs","_rev","_id","internalName","image","menuObjectSettings","_createdAt","showInStaticMenu","_type","_updatedAt"]
+BK {"id":"08745030-a330-425a-8689-9fed8e479f76","name":{"_type":"localeString","en":"Iced Tea"},"internalName":"Iced Tea"}
+BK keys ["_id","menuItemId","nutrition","region","name","_rev","_system","vendorConfigs","_updatedAt","lastSyncTime","_type","description","imageDescription","showInStaticMenu","nutritionWithModifiers","internalName","_createdAt","allergens","image"]
+BK {"id":"0b0f50ed-111e-4d4d-a867-57679a5cfc46","name":{"en":"Bacon Caesar Angus Double","_type":"localeString"},"internalName":"Bacon Caesar Angus Double"}
+BK menu hrefs []
+BK item page 200 https://www.burgerking.ie/menu/item-03cdca58-5b10-480f-a5df-04c4813430eb len=1748 title=Burger King
+BK section {"id":"0c92685e-3ea2-4a0d-ada8-89a1fbced4cf","name":{"en":"GOURMET KINGS","_type":"localeString"},"keys":["options","_rev","_system","carouselImageDescription","_type","image","internalName","name","_updatedAt","imageDescription","showInStaticMenu","_id","isBurgersForBreakfastSection","hiddenFromMainMenu","carouselImage","isRealMeal","_createdAt"]}
+BK section {"id":"18060c99-6ac3-4246-9c66-e95100fb78dc","name":{"_type":"localeString","en":"Dragon Ball Super"},"keys":["internalName","isRealMeal","image","options","_updatedAt","carouselImageDescription","_system","_type","name","_createdAt","carouselImage","hiddenFromMainMenu","_id","imageDescription","isBurgersForBreakfastSection","_rev","showInStaticMenu"]}
+KFC product keys ["name","categories","allergens","nutrition","vegan","vegetarian"]
+KFC p0 {"name":"Original Recipe Chicken Keel","categories":["Just Chicken"],"vegan":false,"vegetarian":false}
+KFC menu hrefs []
+Nandos section keys ["id","displayName","kind","items"]
+Nandos section {"id":"section:starters","displayName":"Starters"}
+Nandos item keys ["id","slug","plu","displayName","description","startDate","endDate","subsection","secondarySubsection","modifiers","allergens","diets","flags","restaurantGroup","nutritionalInfo","fulfilmentTypes","price","priceList","ageRestricted","image"]
+Nandos item {"id":"take-your-pick:starters","slug":"take-your-pick","displayName":"Dare to share"}
+Nandos hrefs [
+  'href="/food/menu/styles.cb47f8c7a093fb37b5bd.css"',
+  'href="/food/menu/static/DINNextLTProAdjusted-Regular-f0b1daf9135799de856172951baa1984.woff"',
+  'href="/food/menu/static/DINNextLTProAdjusted-Medium-4f861d193386fd59f7adb20c6de5337b.woff"',
+  'href="/food/menu/static/DINNextLTProAdjusted-Bold-5d5535ba5803887310a82ad5c5df86ff.woff"',
+  'href="/food/menu/static/icomoon-2fb8afba06be561297ebc830ad492e07.ttf"',
+  'href="/food/menu/static/nandos-hand-alt-a85bbb2d029c6cc27ee6692493129555.woff2"'
+]
+Leon keys ["ingredients","_id","allergens","dietary","nutritionInfo","_createdAt","_rev","_type","mainInformation","media","_system","_updatedAt"]
+Leon {"id":"0058c029-e378-41dc-8a2d-8414f5c6b3e2","main":["menuType","name","slug","submenuType","description"],"mainSlug":{"_type":"slug","current":"aji-verde-crispy-chicken-burger"},"name":"Aji Verde Crispy Chicken Burger"}
+Leon keys ["dietary","mainInformation","_rev","_type","ingredients","_id","media","nutritionInfo","_updatedAt","_createdAt","_system","allergens"]
+Leon {"id":"030326ee-e59a-4bef-b8d6-28296e3f7706","main":["menuType","name","slug","submenuType","description"],"mainSlug":{"_type":"slug","current":"sausage-muffin"},"name":"Sausage Muffin"}
+Leon hrefs [
+  'href="/menu/all-day"',
+  'href="/menu/bits-in-between"',
+  'href="/menu/breakfast"',
+  'href="/menu/coffee"',
+  'href="/menu/drinks"',
+  'href="/menu/kids"',
+  'href="/menu/all-day/"',
+  'href="/menu/bits-in-between/"',
+  'href="/menu/breakfast/"',
+  'href="/menu/coffee/"',
+  'href="/menu/drinks/"',
+  'href="/menu/kids/"'
+]
+https://supermacs.ie/menu/ 404 https://supermacs.ie/menu/ len=120324 title=Page Not Found | Supermac&#039;s Ireland
+ err HTTP 404 for https://supermacs.ie/menu/
+https://www.dominos.ie/menu 403 https://www.dominos.ie/menu len=6318 title=Dominos Not Available In Your Location
+ err HTTP 403 for https://www.dominos.ie/menu
+https://www.fiveguys.ie/menu 200 https://www.fiveguys.ie/menu/ len=133301 title=Five Guys Menu | Fresh Burgers, Fries, Shakes &amp; More!
+ hrefs [
+  'href="https://www.fiveguys.ie/menu/"',
+  'href="https://www.fiveguys.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.ie%2Fmenu%2F"',
+  'href="https://www.fiveguys.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.ie%2Fmenu%2F&#038;format=xml"',
+  'href="https://www.fiveguys.ie/menu/burgers/"',
+  'href="https://www.fiveguys.ie/menu/fries/"',
+  'href="https://www.fiveguys.ie/menu/shakes/"',
+  'href="https://www.fiveguys.ie/menu/dogs/"',
+  'href="https://www.fiveguys.ie/menu/sandwiches/"',
+  'href="https://www.fiveguys.ie/menu/drinks/"',
+  'href="https://www.fiveguys.ie/menu/toppings/"',
+  'href="#icon-menu"',
+  'href="https://www.fiveguys.ie/menu/kids-meals/"'
+]
+https://www.fiveguys.co.uk/menu/ 200 https://www.fiveguys.co.uk/menu/ len=143692 title=Five Guys Menu | Fresh Burgers, Fries, Shakes &amp; More!
+ hrefs [
+  'href="https://www.fiveguys.co.uk/menu/"',
+  'href="https://www.fiveguys.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.co.uk%2Fmenu%2F"',
+  'href="https://www.fiveguys.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.co.uk%2Fmenu%2F&#038;format=xml"',
+  'href="https://www.fiveguys.co.uk/menu/burgers/"',
+  'href="https://www.fiveguys.co.uk/menu/fries/"',
+  'href="https://www.fiveguys.co.uk/menu/shakes/"',
+  'href="https://www.fiveguys.co.uk/menu/dogs/"',
+  'href="https://www.fiveguys.co.uk/menu/sandwiches/"',
+  'href="https://www.fiveguys.co.uk/menu/drinks/"',
+  'href="https://www.fiveguys.co.uk/menu/toppings/"',
+  'href="#icon-menu"',
+  'href="https://www.fiveguys.co.uk/menu/breakfast-menu/"',
+  'href="https://www.fiveguys.co.uk/wp-content/uploads/sites/30/2026/07/FGUK_FOH_kids-menu_price-update_standard-LH_A4_20251007.pdf"'
+]
