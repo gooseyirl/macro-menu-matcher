@@ -15,8 +15,8 @@ All menu data lives in `data.js` as a single `menuData` array:
 ```js
 const menuData = [
   {
-    chain: "McDonald's",
-    item: "Big Mac",
+    chain: "Burger King",
+    item: "Whopper",
     kcal: 508,
     protein: 27,
     carbs: 45,
@@ -74,53 +74,25 @@ Rules (`scripts/menus/update.mjs`):
 
 Test locally with `node scripts/menus/update.mjs --dry-run` (or `--only=KFC`).
 
-### McDonald's (semi-automated)
+### Left out on purpose
 
-McDonald's uses Akamai bot protection, so their API cannot be called from scripts directly. Use the browser console approach:
+The site only lists restaurants whose data the nightly run can read reliably. These were dropped in 1.8.0:
 
-**Step 1 — Fetch raw data (in-browser)**
-
-1. Open [mcdonalds.com/ie/en-ie/good-to-know/nutrition-calculator.html](https://www.mcdonalds.com/ie/en-ie/good-to-know/nutrition-calculator.html) in Chrome
-2. Open DevTools → Console
-3. Paste and run `scripts/fetch-mcdonalds.js`
-4. The script downloads `mcdonalds-raw.json` to your Downloads folder
-
-**Step 2 — Convert and update `data.js`**
-
-```bash
-node scripts/build-mcdonalds-data.js                  # dry-run preview
-node scripts/build-mcdonalds-data.js --write          # overwrite data.js
-```
-
----
-
-### Other restaurants (manual, for now)
-
-These can't be read by the nightly run:
-
-| Restaurant | Nutrition page | Why not automatic |
-|---|---|---|
-| Pret a Manger | https://www.pret.com/en-IE/our-menu | Pret Ireland publishes only an allergen guide and a menu, no macros |
-| Shake Shack | https://www.shakeshack.co.uk/menu/allergen-information/ | the site and its PDFs refuse GitHub's servers (403) |
-| Subway | https://www.subway.com/en-ie/menunutrition/nutrition | the site doesn't answer GitHub's servers, and Ireland only has an allergen PDF |
-
-**Manual update process:**
-
-1. Visit the nutrition page for the restaurant
-2. Find each item listed for that chain in `data.js`
-3. Update `kcal`, `protein`, `carbs`, `fat`, `fibre` to match current values
-4. Check allergen info and update `allergens` if needed (leave out any you can't confirm)
-5. Add any significant new menu items
+| Restaurant | Why |
+|---|---|
+| McDonald's | bot protection (Akamai) blocks scripts |
+| Pret a Manger | Pret Ireland publishes no macros |
+| Shake Shack | refuses GitHub's servers (403) |
+| Subway | doesn't answer GitHub's servers |
 
 ---
 
 ## Adding a new restaurant
 
-1. Visit the restaurant's official nutrition/allergen page
-2. Add entries to `data.js` — keep the chain name consistent across all items
+1. Check the restaurant's official nutrition page can be read from GitHub Actions every night
+2. Add a fetcher in `scripts/menus/sources/` (export `chain`, `source`, `fetchItems()`) and list it in `SOURCES` in `scripts/menus/update.mjs`
 3. Add the restaurant to the table above in this README
-4. If the chain has a scriptable source, add a fetcher in `scripts/menus/sources/` (export `chain`, `source`, `fetchItems()`) and list it in `SOURCES` in `scripts/menus/update.mjs`
-5. Bump the version in `version.js` (minor bump for new restaurant, patch for data corrections)
+4. Bump the version in `version.js` (minor bump for new restaurant, patch for data corrections)
 
 ---
 
@@ -149,7 +121,5 @@ macro-menu-matcher/
 ├── .github/workflows/update-menus.yml  # nightly menu update
 └── scripts/
     ├── menus/update.mjs          # nightly updater (fetch, check, rewrite data.js)
-    ├── menus/sources/*.mjs       # one fetcher per chain
-    ├── fetch-mcdonalds.js        # Browser console script — downloads raw McDonald's data
-    └── build-mcdonalds-data.js   # Node.js — converts raw JSON, updates data.js
+    └── menus/sources/*.mjs       # one fetcher per chain
 ```
