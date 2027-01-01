@@ -7,7 +7,8 @@
 //   node scripts/menus/update.mjs --only=KFC # one chain
 //
 // A chain whose fetch fails, or returns too few sensible items, keeps the
-// items it already has in data.js. Chains with no fetcher yet are kept as is.
+// items it already has in data.js. Only chains with a fetcher are kept: the
+// site lists only restaurants whose data can be read reliably every night.
 // Writes a Markdown report to $GITHUB_STEP_SUMMARY when set.
 
 import fs from 'node:fs';
@@ -127,7 +128,8 @@ function render(chains) {
 
 async function main() {
     const data = loadData();
-    const chainOrder = [...new Set(data.map(d => d.chain))];
+    const fetched = new Set(SOURCES.map(s => s.chain));
+    const chainOrder = [...new Set(data.map(d => d.chain))].filter(c => fetched.has(c));
     const byChain = new Map(chainOrder.map(c => [c, data.filter(d => d.chain === c).map(upgrade)]));
     const notes = new Map();
     const report = [];
@@ -155,14 +157,10 @@ async function main() {
         }
     }
 
-    const fetched = new Set(SOURCES.map(s => s.chain));
-    for (const c of chainOrder) {
-        if (!fetched.has(c)) report.push(`| ${c} | ✋ manual | no fetcher yet, ${byChain.get(c).length} items kept |`);
-    }
 
     const out = render(chainOrder.map(c => ({
         chain: c,
-        note: notes.get(c) ?? 'Updated by hand (no automatic source yet)',
+        note: notes.get(c) ?? `Source: ${SOURCES.find(s => s.chain === c).source} (updated automatically)`,
         items: byChain.get(c).map(({ chain, ...rest }) => rest),
     })));
 

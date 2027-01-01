@@ -9,35 +9,6 @@
 // the "Update menus" workflow (node scripts/menus/update.mjs). Edit the others by hand.
 
 const menuData = [
-    // ── McDonald's ────────────────────────────────────────────────────────────
-    // Updated by hand (no automatic source yet)
-    { chain: "McDonald's", item: "Big Mac", kcal: 508, protein: 25, carbs: 43, fat: 25, fibre: 3, allergens: {  } },
-    { chain: "McDonald's", item: "Quarter Pounder with Cheese", kcal: 510, protein: 31, carbs: 40, fat: 25, fibre: 3, allergens: {  } },
-    { chain: "McDonald's", item: "McChicken Sandwich", kcal: 388, protein: 19, carbs: 41, fat: 16, fibre: 2, allergens: {  } },
-    { chain: "McDonald's", item: "Filet-O-Fish", kcal: 329, protein: 15, carbs: 34, fat: 14, fibre: 2, allergens: {  } },
-    { chain: "McDonald's", item: "Cheeseburger", kcal: 297, protein: 15, carbs: 28, fat: 13, fibre: 2, allergens: {  } },
-    { chain: "McDonald's", item: "Double Cheeseburger", kcal: 418, protein: 25, carbs: 29, fat: 21, fibre: 2, allergens: {  } },
-    { chain: "McDonald's", item: "McFlurry Oreo (Regular)", kcal: 340, protein: 8, carbs: 52, fat: 11, fibre: 1, allergens: {  } },
-    { chain: "McDonald's", item: "Medium Fries", kcal: 337, protein: 4, carbs: 44, fat: 16, fibre: 4, allergens: { gluten: 0 } },
-    { chain: "McDonald's", item: "Chicken McNuggets x6", kcal: 259, protein: 15, carbs: 16, fat: 15, fibre: 1, allergens: {  } },
-    { chain: "McDonald's", item: "Chicken McNuggets x9", kcal: 389, protein: 23, carbs: 24, fat: 22, fibre: 1, allergens: {  } },
-
-    // ── Subway ────────────────────────────────────────────────────────────────
-    // Updated by hand (no automatic source yet)
-    { chain: "Subway", item: "6\" Chicken Teriyaki", kcal: 331, protein: 26, carbs: 48, fat: 5, fibre: 3, allergens: {  } },
-    { chain: "Subway", item: "6\" Turkey Breast", kcal: 280, protein: 22, carbs: 43, fat: 4, fibre: 3, allergens: {  } },
-    { chain: "Subway", item: "6\" Veggie Delite", kcal: 200, protein: 9, carbs: 38, fat: 2, fibre: 4, allergens: {  } },
-    { chain: "Subway", item: "6\" Meatball Marinara", kcal: 480, protein: 23, carbs: 57, fat: 19, fibre: 4, allergens: {  } },
-    { chain: "Subway", item: "6\" Tuna", kcal: 430, protein: 22, carbs: 40, fat: 22, fibre: 3, allergens: {  } },
-    { chain: "Subway", item: "6\" BLT", kcal: 310, protein: 16, carbs: 40, fat: 10, fibre: 3, allergens: {  } },
-    { chain: "Subway", item: "6\" Steak & Cheese", kcal: 380, protein: 30, carbs: 44, fat: 11, fibre: 3, allergens: {  } },
-    { chain: "Subway", item: "6\" Chicken Teriyaki — GF bread", kcal: 322, protein: 23, carbs: 52, fat: 4, fibre: 2, allergens: { gluten: 0 } },
-    { chain: "Subway", item: "6\" Turkey Breast — GF bread", kcal: 271, protein: 19, carbs: 47, fat: 3, fibre: 2, allergens: { gluten: 0 } },
-    { chain: "Subway", item: "6\" Veggie Delite — GF bread", kcal: 191, protein: 6, carbs: 42, fat: 1, fibre: 3, allergens: { gluten: 0 } },
-    { chain: "Subway", item: "6\" Tuna — GF bread", kcal: 421, protein: 19, carbs: 44, fat: 21, fibre: 2, allergens: { gluten: 0 } },
-    { chain: "Subway", item: "6\" BLT — GF bread", kcal: 301, protein: 13, carbs: 44, fat: 9, fibre: 2, allergens: { gluten: 0 } },
-    { chain: "Subway", item: "6\" Steak & Cheese — GF bread", kcal: 371, protein: 27, carbs: 48, fat: 10, fibre: 2, allergens: { gluten: 0 } },
-
     // ── Burger King ───────────────────────────────────────────────────────────
     // Source: https://www.burgerking.ie/menu (updated automatically)
     { chain: "Burger King", item: "6 Onion Rings", kcal: 225, protein: 4.6, carbs: 28, fat: 9.8, fibre: 3.3, allergens: { gluten: 2, crustaceans: 1, eggs: 1, fish: 1, peanuts: 0, soya: 1, milk: 1, nuts: 0, celery: 1, mustard: 1, sesame: 0, sulphites: 1, lupin: 0 } },
@@ -382,16 +353,6 @@ const menuData = [
     { chain: "Nando's", item: "Whole Chicken", kcal: 1136, protein: 160.1, carbs: 1, fat: 54.4, fibre: 1.9, allergens: { gluten: 1, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 0, milk: 1, nuts: 0, celery: 0, mustard: 0, sesame: 0, sulphites: 0, lupin: 0, molluscs: 0 } },
     { chain: "Nando's", item: "Wing Platter", kcal: 786, protein: 106.4, carbs: 0.9, fat: 39.4, fibre: 2.5, allergens: { gluten: 1, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 0, milk: 1, nuts: 0, celery: 0, mustard: 0, sesame: 0, sulphites: 0, lupin: 0, molluscs: 0 } },
 
-    // ── Shake Shack ───────────────────────────────────────────────────────────
-    // Updated by hand (no automatic source yet)
-    { chain: "Shake Shack", item: "ShackBurger", kcal: 460, protein: 22, carbs: 29, fat: 29, fibre: 1, allergens: {  } },
-    { chain: "Shake Shack", item: "SmokeShack", kcal: 590, protein: 30, carbs: 30, fat: 39, fibre: 1, allergens: {  } },
-    { chain: "Shake Shack", item: "'Shroom Burger", kcal: 490, protein: 22, carbs: 44, fat: 26, fibre: 3, allergens: {  } },
-    { chain: "Shake Shack", item: "Chicken Shack", kcal: 470, protein: 30, carbs: 44, fat: 19, fibre: 2, allergens: {  } },
-    { chain: "Shake Shack", item: "Chick'n Bites (6pc)", kcal: 340, protein: 21, carbs: 24, fat: 17, fibre: 1, allergens: {  } },
-    { chain: "Shake Shack", item: "Crinkle Cut Fries", kcal: 440, protein: 7, carbs: 59, fat: 20, fibre: 5, allergens: { gluten: 0 } },
-    { chain: "Shake Shack", item: "Chocolate Shake", kcal: 640, protein: 14, carbs: 88, fat: 27, fibre: 1, allergens: {  } },
-
     // ── Supermac's ────────────────────────────────────────────────────────────
     // Source: https://supermacs.ie/nutritional-information/ (updated automatically)
     { chain: "Supermac's", item: "5 oz Burger", kcal: 633, protein: 44, carbs: 40, fat: 31.8, fibre: 3.6, allergens: {  } },
@@ -532,17 +493,6 @@ const menuData = [
     { chain: "Leon", item: "Vegan Garlic Aioli", kcal: 78, protein: 0.6, carbs: 1.3, fat: 7.9, fibre: 0, allergens: { gluten: 0, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 2, milk: 0, nuts: 0, celery: 0, mustard: 0, sesame: 0, sulphites: 0, lupin: 0, molluscs: 0 } },
     { chain: "Leon", item: "Vegan Sausage Muffin", kcal: 352, protein: 15.1, carbs: 47.4, fat: 10.5, fibre: 3.7, allergens: { gluten: 2, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 2, milk: 0, nuts: 0, celery: 2, mustard: 0, sesame: 0, sulphites: 0, lupin: 0, molluscs: 0 } },
     { chain: "Leon", item: "Very Berry Granola", kcal: 408, protein: 17, carbs: 39, fat: 19, fibre: 8.2, allergens: { gluten: 0, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 2, milk: 2, nuts: 2, celery: 0, mustard: 0, sesame: 0, sulphites: 0, lupin: 0, molluscs: 0 } },
-
-    // ── Pret a Manger ─────────────────────────────────────────────────────────
-    // Updated by hand (no automatic source yet)
-    { chain: "Pret a Manger", item: "Classic Super Club", kcal: 430, protein: 30, carbs: 38, fat: 16, fibre: 4, allergens: {  } },
-    { chain: "Pret a Manger", item: "Chicken Caesar Baguette", kcal: 476, protein: 32, carbs: 52, fat: 15, fibre: 3, allergens: {  } },
-    { chain: "Pret a Manger", item: "Tuna & Cucumber Baguette", kcal: 390, protein: 24, carbs: 51, fat: 9, fibre: 3, allergens: {  } },
-    { chain: "Pret a Manger", item: "Hummus & Falafel Wrap", kcal: 436, protein: 14, carbs: 56, fat: 17, fibre: 8, allergens: {  } },
-    { chain: "Pret a Manger", item: "Egg & Crayfish Roll", kcal: 328, protein: 19, carbs: 34, fat: 11, fibre: 2, allergens: {  } },
-    { chain: "Pret a Manger", item: "Porridge with Honey", kcal: 319, protein: 9, carbs: 55, fat: 7, fibre: 4, allergens: {  } },
-    { chain: "Pret a Manger", item: "Chicken & Avocado Salad", kcal: 298, protein: 27, carbs: 10, fat: 17, fibre: 4, allergens: { gluten: 0 } },
-    { chain: "Pret a Manger", item: "Green Goddess Salad", kcal: 214, protein: 8, carbs: 18, fat: 12, fibre: 6, allergens: { gluten: 0 } },
 
     // ── Domino's ──────────────────────────────────────────────────────────────
     // Source: https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition (updated automatically)
