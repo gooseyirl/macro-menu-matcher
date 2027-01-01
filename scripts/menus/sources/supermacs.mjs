@@ -73,7 +73,7 @@ function allergensFor(item, rows) {
 }
 
 export async function fetchItems() {
-    const [html, rows] = await Promise.all([get(source), allergenRows()]);
+    const [html, guide] = await Promise.all([get(source), allergenRows()]);
     const out = [];
     for (const table of html.match(/<table[\s\S]*?<\/table>/g) || []) {
         const rows = (table.match(/<tr[\s\S]*?<\/tr>/g) || []).map(r =>
@@ -92,12 +92,11 @@ export async function fetchItems() {
             out.push({
                 item: r[0], kcal: r[c.kcal], protein: r[c.protein],
                 carbs: r[c.carbs], fat: r[c.fat], fibre: r[c.fibre],
-                allergens: allergensFor(decodeHtml(r[0]).trim(), rows),
+                allergens: allergensFor(decodeHtml(r[0]).trim(), guide),
             });
         }
     }
     const known = out.filter(i => Object.keys(i.allergens).length).length;
-    console.log(`Supermac's: ${rows.length} allergen rows, ${known} of ${out.length} items matched`);
-    if (!known) console.log(JSON.stringify(out.slice(0, 4).map(i => i.item)), JSON.stringify(rows.slice(12, 14).map(r => r.name)));
+    console.log(`Supermac's: ${guide.length} allergen rows, ${known} of ${out.length} items matched`);
     return out;
 }
