@@ -98,5 +98,6 @@ export async function fetchItems() {
     }
     const known = out.filter(i => Object.keys(i.allergens).length).length;
     console.log(`Supermac's: ${rows.length} allergen rows, ${known} of ${out.length} items matched`);
+    if (!known) console.log(JSON.stringify(out.slice(0, 4).map(i => i.item)), JSON.stringify(rows.slice(12, 14).map(r => r.name)));
     return out;
 }
