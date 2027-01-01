@@ -15,10 +15,10 @@ export function parseMatrix(html, marks = { '✔': 2, '✓': 2, 'ü': 2 }) {
         const words = [...page.matchAll(WORD)].map(m => ({
             x0: +m[1], y0: +m[2], x1: +m[3], y1: +m[4], t: decodeHtml(m[5]),
         }));
-        // Headers are rotated: taller than wide.
+        // Headers are rotated: at least as tall as wide ("EGG" is nearly square).
         const cols = {};
         for (const w of words) {
-            if (w.y1 - w.y0 <= (w.x1 - w.x0) * 1.5 || w.y1 - w.y0 < 12) continue;
+            if (w.y1 - w.y0 < (w.x1 - w.x0) * 0.9 || w.y1 - w.y0 < 12) continue;
             const key = allergenKey(w.t);
             if (key) (cols[key] ??= []).push((w.x0 + w.x1) / 2);
         }
@@ -57,8 +57,9 @@ export function parseMatrix(html, marks = { '✔': 2, '✓': 2, 'ü': 2 }) {
             if (w.x1 < left) continue;
             const key = colOf(w);
             if (!key) continue;
-            let level = marks[w.t];
-            if (level === undefined && key === 'gluten' && /^[A-Z]{1,2}$/.test(w.t)) level = 2;
+            // "Y(W)" = yes (wheat); letters or "(W/B)" in the gluten column name the cereal.
+            let level = marks[w.t] ?? marks[w.t.replace(/\(.*\)$/, '')];
+            if (level === undefined && key === 'gluten' && /^\(?[A-Z](\/[A-Z])*\)?$/.test(w.t)) level = 2;
             if (level === undefined) continue;
             const cy = (w.y0 + w.y1) / 2;
             let bi = -1, bd = 9;
