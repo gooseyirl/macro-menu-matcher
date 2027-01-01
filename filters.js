@@ -1,110 +1,66 @@
-// filters.js — shared macro filter logic.
+// filters.js — the filter rules, with no page code, so they can be tested.
 
-const macros = ['kcal', 'protein', 'carbs', 'fat', 'fibre'];
+const MACROS = {
+    kcal:    { name: 'Calories', unit: 'kcal' },
+    protein: { name: 'Protein',  unit: 'g' },
+    carbs:   { name: 'Carbs',    unit: 'g' },
+    fat:     { name: 'Fat',      unit: 'g' },
+    fibre:   { name: 'Fibre',    unit: 'g' },
+};
 
-const filterState = {};
-macros.forEach(m => {
-    filterState[m] = { mode: 'max', value: null };
-});
+// The 14 allergens restaurants must declare (same keys as data.js).
+const ALLERGEN_NAMES = {
+    gluten: 'Gluten', milk: 'Milk', eggs: 'Eggs', soya: 'Soya', peanuts: 'Peanuts',
+    nuts: 'Tree nuts', sesame: 'Sesame', fish: 'Fish', crustaceans: 'Crustaceans',
+    molluscs: 'Molluscs', mustard: 'Mustard', celery: 'Celery', sulphites: 'Sulphites',
+    lupin: 'Lupin',
+};
 
-let glutenFreeOnly = false;
-
-function isAnyFilterActive() {
-    return glutenFreeOnly || macros.some(m => filterState[m].value !== null);
+// In data.js: 2 = contains, 1 = may contain, 0 = not listed, missing = not known.
+function allergensOf(item) {
+    if (item.allergens) return item.allergens;
+    return item.glutenFree ? { gluten: 0 } : {}; // older data.js
 }
 
-function setGlutenFree(val) {
-    glutenFreeOnly = val;
-    document.getElementById('search-btn').disabled = !isAnyFilterActive();
+function hasAllergenInfo(item) {
+    return Object.keys(allergensOf(item)).length > 0;
 }
 
-function initFilters(onSearch, onClear) {
-    const searchBtn = document.getElementById('search-btn');
-
-    function updateSearchBtn() {
-        searchBtn.disabled = !isAnyFilterActive();
+// Filters: { type: 'macro', macro, mode: 'max' | 'min', value: number | null }
+//          { type: 'allergens', avoid: [keys], strict: bool }
+// Returns null when the item is filtered out, or
+// { may: [keys], unknown: [keys] } for the avoided allergens we can't rule out.
+function checkItem(item, filters) {
+    const flags = { may: [], unknown: [] };
+    for (const f of filters) {
+        if (f.type === 'macro') {
+            if (f.value === null || f.value === undefined || Number.isNaN(f.value)) continue;
+            const v = item[f.macro];
+            if (v === null || v === undefined) return null; // not published
+            if (f.mode === 'min' ? v < f.value : v > f.value) return null;
+        } else if (f.type === 'allergens') {
+            const a = allergensOf(item);
+            for (const k of f.avoid) {
+                const level = a[k];
+                if (level === 2) return null;
+                if (level === 1) { if (f.strict) return null; flags.may.push(k); }
+                if (level === undefined) { if (f.strict) return null; flags.unknown.push(k); }
+            }
+        }
     }
+    return flags;
+}
 
-    function updateSliderFill(slider) {
-        const pct = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
-        slider.style.setProperty('--fill', pct + '%');
-        slider.classList.add('fill-left');
+// Items that pass, split into those that are clear and those to check.
+function applyFilters(items, filters) {
+    const clear = [];
+    const check = [];
+    for (const item of items) {
+        const flags = checkItem(item, filters);
+        if (!flags) continue;
+        (flags.may.length || flags.unknown.length ? check : clear).push({ item, flags });
     }
-
-    // Wire each filter card
-    document.querySelectorAll('.filter-card').forEach(card => {
-        const macro = card.dataset.macro;
-        const slider = card.querySelector('.slider');
-        const valueLabel = card.querySelector('.slider-value');
-        const modeBtns = card.querySelectorAll('.mode-btn');
-        const unit = macro === 'kcal' ? ' kcal' : 'g';
-
-        modeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                modeBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                filterState[macro].mode = btn.dataset.mode;
-            });
-        });
-
-        slider.addEventListener('input', () => {
-            const val = parseInt(slider.value, 10);
-            const atMin = val === parseInt(slider.min, 10);
-            filterState[macro].value = atMin ? null : val;
-            valueLabel.textContent = val + unit;
-            card.classList.toggle('active', !atMin);
-            updateSliderFill(slider);
-            updateSearchBtn();
-        });
-
-        updateSliderFill(slider);
-    });
-
-    // Submit
-    document.getElementById('macro-form').addEventListener('submit', e => {
-        e.preventDefault();
-        if (macros.some(m => filterState[m].value !== null)) onSearch();
-    });
-
-    // Clear
-    document.getElementById('clear-btn').addEventListener('click', () => {
-        glutenFreeOnly = false;
-
-        document.querySelectorAll('.filter-card').forEach(card => {
-            const macro = card.dataset.macro;
-            const slider = card.querySelector('.slider');
-            const valueLabel = card.querySelector('.slider-value');
-            const modeBtns = card.querySelectorAll('.mode-btn');
-            const unit = macro === 'kcal' ? ' kcal' : 'g';
-
-            slider.value = slider.min;
-            valueLabel.textContent = '0' + unit;
-            card.classList.remove('active');
-            updateSliderFill(slider);
-            modeBtns.forEach((b, i) => b.classList.toggle('active', i === 1));
-            filterState[macro] = { mode: 'max', value: null };
-        });
-
-        updateSearchBtn();
-        if (onClear) onClear();
-    });
-
-    updateSearchBtn();
+    return { clear, check };
 }
 
-function applyFilters(items) {
-    let filtered = glutenFreeOnly ? items.filter(i => i.glutenFree) : items;
-    return filtered.filter(item =>
-        macros.every(m => {
-            const { mode, value } = filterState[m];
-            if (value === null) return true;
-            if (item[m] === null || item[m] === undefined) return false; // not published
-            return mode === 'min' ? item[m] >= value : item[m] <= value;
-        })
-    );
-}
-
-function activeFilterKeys() {
-    return new Set(macros.filter(m => filterState[m].value !== null));
-}
-
+if (typeof module !== 'undefined') module.exports = { MACROS, ALLERGEN_NAMES, allergensOf, hasAllergenInfo, checkItem, applyFilters };
