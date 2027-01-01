@@ -1,0 +1,24 @@
+Title:           Northern Ireland-FGI-FOH11-ingredient list-EN-V030925.indd
+Creator:         Adobe InDesign 20.1 (Windows)
+Producer:        Adobe PDF Library 17.0
+CreationDate:    Mon Sep 15 15:44:50 2025 UTC
+ModDate:         Tue Jan 27 14:00:05 2026 UTC
+Custom Metadata: yes
+Metadata Stream: yes
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           3
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       1081221 bytes
+Optimized:       yes
+PDF version:     1.6
+PDF subtype:    PDF/X-1:2001
+    Title:         ISO 15930 - Electronic document file format for prepress digital data exchange (PDF/X)
+    Abbreviation:  PDF/X-1:2001
+    Subtitle:      Part 1: Complete exchange using CMYK data (PDF/X-1 and PDF/X-1a)
+    Standard:      ISO 15930-1
