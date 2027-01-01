@@ -10,7 +10,7 @@ export const chain = 'Five Guys';
 export const source = 'https://www.fiveguys.co.uk/nutritional-allergy-information/';
 export const menu = 'https://www.fiveguys.ie/menu/';
 // Five Guys Ireland has one page per kind of item.
-const page = item => 'https://www.fiveguys.ie/menu/' + (
+const itemPage = item => 'https://www.fiveguys.ie/menu/' + (
     /fries/i.test(item) ? 'fries/' : /milkshake/i.test(item) ? 'shakes/' : /hotdog/i.test(item) ? 'dogs/'
         : /sandwich|grilled cheese|blt/i.test(item) ? 'sandwiches/' : 'burgers/');
 
@@ -75,7 +75,7 @@ export async function fetchItems() {
                 if (!p) return; // part missing from this version of the PDF
                 for (const k of Object.keys(sum)) sum[k] += (p[k] ?? 0) * n;
             }
-            out.push({ item: bunless ? `${item} (bunless)` : item, ...sum, allergens: combineAllergens(allergens), url: page(item) });
+            out.push({ item: bunless ? `${item} (bunless)` : item, ...sum, allergens: combineAllergens(allergens), url: itemPage(item) });
         };
         add(recipe, false);
         if (Object.keys(recipe).some(p => /bun$/.test(p))) add(recipe, true);
