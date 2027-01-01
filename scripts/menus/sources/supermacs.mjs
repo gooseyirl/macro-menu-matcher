@@ -65,7 +65,8 @@ async function allergenRows() {
 }
 
 function allergensFor(item, rows) {
-    const names = ALLERGEN_ROWS[item];
+    const key = Object.keys(ALLERGEN_ROWS).find(k => matchName(k) === matchName(item));
+    const names = ALLERGEN_ROWS[key];
     if (!names || !rows.length) return {};
     const found = names.map(n => rows.find(r => matchName(r.name) === matchName(n))?.allergens);
     return found.every(Boolean) ? combineAllergens(found) : {};
@@ -95,5 +96,7 @@ export async function fetchItems() {
             });
         }
     }
+    const known = out.filter(i => Object.keys(i.allergens).length).length;
+    console.log(`Supermac's: ${rows.length} allergen rows, ${known} of ${out.length} items matched`);
     return out;
 }
