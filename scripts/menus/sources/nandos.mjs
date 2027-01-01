@@ -1,5 +1,9 @@
 // Nando's Ireland: the menu site's Gatsby page data has nutrition and allergens.
 import { get } from '../lib.mjs';
+import { allergensFrom } from '../allergens.mjs';
+
+// YES = contains, MAYBE_* (e.g. kitchen cross-contamination) = may contain, NO = no
+const level = p => (p === 'YES' ? 2 : p === 'NO' ? 0 : p ? 1 : null);
 
 export const chain = "Nando's";
 export const source = 'https://www.nandos.ie/food/menu/';
@@ -16,7 +20,6 @@ export async function fetchItems() {
         for (const it of section.items || []) {
             const f = it.nutritionalInfo?.factsForPortionSizes?.[0];
             if (!f || f.energyKcal === null || f.energyKcal === undefined) continue;
-            const gluten = (it.allergens || []).find(a => a.name === 'GLUTEN');
             out.push({
                 item: it.displayName,
                 kcal: f.energyKcal,
@@ -24,7 +27,9 @@ export async function fetchItems() {
                 carbs: g(f.totalCarbsMg),
                 fat: g(f.fatMg),
                 fibre: g(f.fibreMg),
-                glutenFree: gluten ? gluten.present !== 'YES' : undefined,
+                allergens: it.allergens?.length
+                    ? allergensFrom(it.allergens.map(a => [a.name, level(a.present)]))
+                    : undefined,
             });
         }
     }

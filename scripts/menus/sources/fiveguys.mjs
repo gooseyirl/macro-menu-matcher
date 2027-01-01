@@ -2,7 +2,9 @@
 // countries) lists each part (patty, bun, cheese, bacon...) per serving, so
 // the burgers are built from their standard recipes. Toppings are free and
 // up to you, so they are left out.
-import { get, pdfText, splitRow, num } from '../lib.mjs';
+import { get, pdfText, pdfBbox, splitRow, num } from '../lib.mjs';
+import { parseMatrix, matchName } from '../matrix.mjs';
+import { combineAllergens } from '../allergens.mjs';
 
 export const chain = 'Five Guys';
 export const source = 'https://www.fiveguys.co.uk/nutritional-allergy-information/';
@@ -33,7 +35,15 @@ export async function fetchItems() {
     const urls = [...page.matchAll(/https?:\/\/[^"'\s]+?\.pdf/gi)].map(m => m[0]);
     const url = urls.find(u => /nutrition/i.test(u) && /euro|ire/i.test(u)) ?? urls.find(u => /nutrition/i.test(u));
     if (!url) throw new Error('nutrition PDF link not found on the page');
-    const text = await pdfText(url);
+    const [text, bbox] = await Promise.all([pdfText(url), pdfBbox(url).catch(() => '')]);
+    // Allergen guide page: a tick is "contains", a 1 is "not suitable for
+    // allergy sufferers" (shared kitchen), which we show as may contain.
+    const allergenRows = parseMatrix(bbox, { 'ü': 2, '✔': 2, '1': 1 });
+    const allergensOf = part => {
+        if (/fries$/.test(part)) return allergenRows.find(r => matchName(r.name).startsWith(' fries cooked '))?.allergens;
+        const key = matchName(part.replace(/\(.*?\)/g, ''));
+        return allergenRows.find(r => matchName(r.name) === key)?.allergens;
+    };
 
     // Only the nutrition table: from its heading to the ingredients guide.
     const start = text.search(/NUTRITIONAL\s*\n/);
@@ -52,13 +62,15 @@ export async function fetchItems() {
     for (const [item, recipe] of Object.entries(RECIPES)) {
         const add = (r, bunless) => {
             const sum = { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 };
+            const allergens = [];
             for (const [part, n] of Object.entries(r)) {
                 if (bunless && /bun$/.test(part)) continue;
+                allergens.push(allergensOf(part));
                 const p = parts.get(part);
                 if (!p) return; // part missing from this version of the PDF
                 for (const k of Object.keys(sum)) sum[k] += (p[k] ?? 0) * n;
             }
-            out.push({ item: bunless ? `${item} (bunless)` : item, ...sum });
+            out.push({ item: bunless ? `${item} (bunless)` : item, ...sum, allergens: combineAllergens(allergens) });
         };
         add(recipe, false);
         if (Object.keys(recipe).some(p => /bun$/.test(p))) add(recipe, true);

@@ -1,6 +1,9 @@
 // KFC Ireland: the nutrition page embeds the whole table (nutrition + allergens)
 // in its Next.js page data.
 import { get } from '../lib.mjs';
+import { allergensFrom } from '../allergens.mjs';
+
+const LEVEL = { primary: 2, secondary: 1 };
 
 export const chain = 'KFC';
 export const source = 'https://www.kfc.ie/nutrition-allergens';
@@ -28,8 +31,9 @@ export async function fetchItems() {
         carbs: p.nutrition?.carbohydrates,
         fat: p.nutrition?.fat,
         fibre: p.nutrition?.fibre ?? null, // KFC does not publish fibre
-        glutenFree: !Object.entries(p.allergens || {}).some(
-            ([k, v]) => /gluten/i.test(k) && v?.type === 'primary'
-        ),
+        // KFC: "primary" = contains, "secondary" = may contain, false = no.
+        allergens: p.allergens
+            ? allergensFrom(Object.entries(p.allergens).map(([k, v]) => [k, LEVEL[v?.type] ?? 0]), { allKnown: true })
+            : undefined,
     }));
 }

@@ -15,6 +15,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { cleanName, num } from './lib.mjs';
+import { ALLERGENS } from './allergens.mjs';
 
 import * as burgerking from './sources/burgerking.mjs';
 import * as dominos from './sources/dominos.mjs';
@@ -41,9 +42,22 @@ function loadData() {
 
 const r1 = v => Math.round(v * 10) / 10;
 
+// Keeps only our 14 keys with levels 0, 1 or 2, in a fixed order.
+function cleanAllergens(a) {
+    const out = {};
+    for (const k of ALLERGENS) if ([0, 1, 2].includes(a?.[k])) out[k] = a[k];
+    return out;
+}
+
+// Old hand-entered items only had glutenFree (from official allergen info).
+function upgrade(item) {
+    if (item.allergens) return item;
+    const { glutenFree, ...rest } = item;
+    return { ...rest, allergens: glutenFree ? { gluten: 0 } : {} };
+}
+
 // Turns raw fetched rows into clean items, dropping anything that doesn't add up.
 export function normalise(rows, previous) {
-    const prevGf = new Map(previous.map(p => [p.item.toLowerCase(), p.glutenFree]));
     const out = [];
     const names = new Set();
     let dropped = 0;
@@ -72,7 +86,7 @@ export function normalise(rows, previous) {
             carbs: r1(carbs),
             fat: r1(fat),
             fibre: fibre === null ? null : r1(fibre),
-            glutenFree: typeof row.glutenFree === 'boolean' ? row.glutenFree : (prevGf.get(key) ?? false),
+            allergens: cleanAllergens(row.allergens),
         });
     }
     out.sort((a, b) => a.item.localeCompare(b.item));
@@ -84,9 +98,9 @@ function render(chains) {
         '// Nutritional data for fast food menu items.',
         '// All values per serving, from each chain\'s own website.',
         '// Fields: kcal, protein (g), carbs (g), fat (g), fibre (g, null = not published)',
-        '// glutenFree: true = no gluten-containing ingredients per official allergen info.',
-        '//             Does NOT mean certified GF — cross-contamination risk always exists',
-        '//             in fast food kitchens.',
+        '// allergens: the 14 declared allergens, 2 = contains, 1 = may contain (cross-contact),',
+        '//            0 = not listed by the chain. A missing allergen = the chain\'s data doesn\'t say.',
+        '//            Cross-contamination is always possible in fast food kitchens.',
         '//',
         '// Chains with a fetcher in scripts/menus/sources/ are rewritten every night by',
         '// the "Update menus" workflow (node scripts/menus/update.mjs). Edit the others by hand.',
@@ -101,7 +115,7 @@ function render(chains) {
             lines.push(
                 `    { chain: ${JSON.stringify(chain)}, item: ${JSON.stringify(it.item)}, ` +
                 `kcal: ${f('kcal')}, protein: ${f('protein')}, carbs: ${f('carbs')}, ` +
-                `fat: ${f('fat')}, fibre: ${f('fibre')}, glutenFree: ${it.glutenFree ? 'true' : 'false'} },`
+                `fat: ${f('fat')}, fibre: ${f('fibre')}, allergens: { ${Object.entries(it.allergens || {}).map(([k, v]) => `${k}: ${v}`).join(', ')} } },`
             );
         }
         lines.push('');
@@ -114,7 +128,7 @@ function render(chains) {
 async function main() {
     const data = loadData();
     const chainOrder = [...new Set(data.map(d => d.chain))];
-    const byChain = new Map(chainOrder.map(c => [c, data.filter(d => d.chain === c)]));
+    const byChain = new Map(chainOrder.map(c => [c, data.filter(d => d.chain === c).map(upgrade)]));
     const notes = new Map();
     const report = [];
     let failures = 0;
