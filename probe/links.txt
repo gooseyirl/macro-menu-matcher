@@ -1,78 +1,136 @@
-BK keys ["description","allergens","_type","imageDescription","region","_updatedAt","name","nutrition","_system","_createdAt","lastSyncTime","menuItemId","internalName","nutritionWithModifiers","_id","_rev","vendorConfigs","image","showInStaticMenu"]
-BK {"id":"03cdca58-5b10-480f-a5df-04c4813430eb","name":{"_type":"localeString","en":"Bacon Caesar Crispy Chicken"},"internalName":"Bacon Caesar Crispy Chicken"}
-BK keys ["allergens","name","nutrition","nutritionWithModifiers","vendorConfigs","_rev","_id","internalName","image","menuObjectSettings","_createdAt","showInStaticMenu","_type","_updatedAt"]
-BK {"id":"08745030-a330-425a-8689-9fed8e479f76","name":{"_type":"localeString","en":"Iced Tea"},"internalName":"Iced Tea"}
-BK keys ["_id","menuItemId","nutrition","region","name","_rev","_system","vendorConfigs","_updatedAt","lastSyncTime","_type","description","imageDescription","showInStaticMenu","nutritionWithModifiers","internalName","_createdAt","allergens","image"]
-BK {"id":"0b0f50ed-111e-4d4d-a867-57679a5cfc46","name":{"en":"Bacon Caesar Angus Double","_type":"localeString"},"internalName":"Bacon Caesar Angus Double"}
-BK menu hrefs []
-BK item page 200 https://www.burgerking.ie/menu/item-03cdca58-5b10-480f-a5df-04c4813430eb len=1748 title=Burger King
-BK section {"id":"0c92685e-3ea2-4a0d-ada8-89a1fbced4cf","name":{"en":"GOURMET KINGS","_type":"localeString"},"keys":["options","_rev","_system","carouselImageDescription","_type","image","internalName","name","_updatedAt","imageDescription","showInStaticMenu","_id","isBurgersForBreakfastSection","hiddenFromMainMenu","carouselImage","isRealMeal","_createdAt"]}
-BK section {"id":"18060c99-6ac3-4246-9c66-e95100fb78dc","name":{"_type":"localeString","en":"Dragon Ball Super"},"keys":["internalName","isRealMeal","image","options","_updatedAt","carouselImageDescription","_system","_type","name","_createdAt","carouselImage","hiddenFromMainMenu","_id","imageDescription","isBurgersForBreakfastSection","_rev","showInStaticMenu"]}
-KFC product keys ["name","categories","allergens","nutrition","vegan","vegetarian"]
-KFC p0 {"name":"Original Recipe Chicken Keel","categories":["Just Chicken"],"vegan":false,"vegetarian":false}
-KFC menu hrefs []
-Nandos section keys ["id","displayName","kind","items"]
-Nandos section {"id":"section:starters","displayName":"Starters"}
-Nandos item keys ["id","slug","plu","displayName","description","startDate","endDate","subsection","secondarySubsection","modifiers","allergens","diets","flags","restaurantGroup","nutritionalInfo","fulfilmentTypes","price","priceList","ageRestricted","image"]
-Nandos item {"id":"take-your-pick:starters","slug":"take-your-pick","displayName":"Dare to share"}
-Nandos hrefs [
+Nandos section:pe-ri-pe-ri-chicken chicken-butterfly:pe-ri-pe-ri-chicken chicken-butterfly 
+https://www.nandos.ie/food/menu/chicken-butterfly/ 404 https://www.nandos.ie/food/menu/chicken-butterfly/ len=201883 title=Our Menu | Food | Nando’s
+https://www.nandos.ie/food/menu/pe-ri-pe-ri-chicken/chicken-butterfly/ 404 https://www.nandos.ie/food/menu/pe-ri-pe-ri-chicken/chicken-butterfly/ len=201883 title=Our Menu | Food | Nando’s
+https://www.nandos.ie/food/menu/item/chicken-butterfly/ 404 https://www.nandos.ie/food/menu/item/chicken-butterfly/ len=201883 title=Our Menu | Food | Nando’s
+https://www.nandos.ie/food/menu/page-data/chicken-butterfly/page-data.json 404 https://www.nandos.ie/food/menu/page-data/chicken-butterfly/page-data.json len=201882 title=Our Menu | Food | Nando’s
+[
   'href="/food/menu/styles.cb47f8c7a093fb37b5bd.css"',
   'href="/food/menu/static/DINNextLTProAdjusted-Regular-f0b1daf9135799de856172951baa1984.woff"',
   'href="/food/menu/static/DINNextLTProAdjusted-Medium-4f861d193386fd59f7adb20c6de5337b.woff"',
   'href="/food/menu/static/DINNextLTProAdjusted-Bold-5d5535ba5803887310a82ad5c5df86ff.woff"',
   'href="/food/menu/static/icomoon-2fb8afba06be561297ebc830ad492e07.ttf"',
-  'href="/food/menu/static/nandos-hand-alt-a85bbb2d029c6cc27ee6692493129555.woff2"'
+  'href="/food/menu/static/nandos-hand-alt-a85bbb2d029c6cc27ee6692493129555.woff2"',
+  'href="/food/menu"'
 ]
-Leon keys ["ingredients","_id","allergens","dietary","nutritionInfo","_createdAt","_rev","_type","mainInformation","media","_system","_updatedAt"]
-Leon {"id":"0058c029-e378-41dc-8a2d-8414f5c6b3e2","main":["menuType","name","slug","submenuType","description"],"mainSlug":{"_type":"slug","current":"aji-verde-crispy-chicken-burger"},"name":"Aji Verde Crispy Chicken Burger"}
-Leon keys ["dietary","mainInformation","_rev","_type","ingredients","_id","media","nutritionInfo","_updatedAt","_createdAt","_system","allergens"]
-Leon {"id":"030326ee-e59a-4bef-b8d6-28296e3f7706","main":["menuType","name","slug","submenuType","description"],"mainSlug":{"_type":"slug","current":"sausage-muffin"},"name":"Sausage Muffin"}
-Leon hrefs [
+sm HTTP 404 for https://www.nandos.ie/food/menu/sitemap/sitemap-0.xml
+sitemap2 <?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://www.nandos.ie/IE/rp-sitemap.xml</loc>
+    <lastmod>2027-01-01T00:52:21.262Z</lastmod>
+  </sitemap>
+</sitemapindex>
+Leon {"mainInformation":{"sub":{},"slug":{"current":"sausage-muffin","_type":"slug"},"menuType":{"_type":"menuType"}}}
+https://leon.co/menu/breakfast/sausage-muffin 404 https://leon.co/menu/breakfast/sausage-muffin/ len=12268 title=Page Not Found - LEON, Naturally Fast Food
+https://leon.co/menu/breakfast/sausage-muffin/ 404 https://leon.co/menu/breakfast/sausage-muffin/ len=12268 title=Page Not Found - LEON, Naturally Fast Food
+https://leon.co/menu/sausage-muffin 200 https://leon.co/menu/sausage-muffin/ len=1013217 title=Sausage Muffin - LEON
+https://leon.co/menu/item/sausage-muffin 404 https://leon.co/menu/item/sausage-muffin/ len=12268 title=Page Not Found - LEON, Naturally Fast Food
+[
+  'href="https://leon.co/menu/breakfast/"',
   'href="/menu/all-day"',
   'href="/menu/bits-in-between"',
   'href="/menu/breakfast"',
   'href="/menu/coffee"',
   'href="/menu/drinks"',
   'href="/menu/kids"',
-  'href="/menu/all-day/"',
-  'href="/menu/bits-in-between/"',
-  'href="/menu/breakfast/"',
-  'href="/menu/coffee/"',
-  'href="/menu/drinks/"',
-  'href="/menu/kids/"'
+  'href="/menu/sausage-egg-muffin/"',
+  'href="/menu/bigger-breakfasts"',
+  'href="/menu/breakfast-boxes"',
+  'href="/menu/egg-pots"',
+  'href="/menu/muffins"',
+  'href="/menu/breakfast-sides"',
+  'href="/menu/porridge"',
+  'href="/menu/yoghurts"',
+  'href="/menu/smoothies"',
+  'href="/menu/childrens-breakfast"',
+  'href="/menu/pastries"',
+  'href="/menu/halloumi-egg-avo-sando/"',
+  'href="/menu/korean-chicken-egg-sando/"',
+  'href="/menu/the-big-breakfast-box/"',
+  'href="/menu/the-halloumi-breakfast-box/"',
+  'href="/menu/truffle-gruyre-ham-hock/"',
+  'href="/menu/smoked-salmon-avocado-egg-pot/"',
+  'href="/menu/green-shakshuka-halloumi/"'
 ]
-https://supermacs.ie/menu/ 404 https://supermacs.ie/menu/ len=120324 title=Page Not Found | Supermac&#039;s Ireland
- err HTTP 404 for https://supermacs.ie/menu/
-https://www.dominos.ie/menu 403 https://www.dominos.ie/menu len=6318 title=Dominos Not Available In Your Location
- err HTTP 403 for https://www.dominos.ie/menu
-https://www.fiveguys.ie/menu 200 https://www.fiveguys.ie/menu/ len=133301 title=Five Guys Menu | Fresh Burgers, Fries, Shakes &amp; More!
- hrefs [
-  'href="https://www.fiveguys.ie/menu/"',
-  'href="https://www.fiveguys.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.ie%2Fmenu%2F"',
-  'href="https://www.fiveguys.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.ie%2Fmenu%2F&#038;format=xml"',
-  'href="https://www.fiveguys.ie/menu/burgers/"',
-  'href="https://www.fiveguys.ie/menu/fries/"',
-  'href="https://www.fiveguys.ie/menu/shakes/"',
-  'href="https://www.fiveguys.ie/menu/dogs/"',
-  'href="https://www.fiveguys.ie/menu/sandwiches/"',
-  'href="https://www.fiveguys.ie/menu/drinks/"',
-  'href="https://www.fiveguys.ie/menu/toppings/"',
-  'href="#icon-menu"',
-  'href="https://www.fiveguys.ie/menu/kids-meals/"'
+[
+  'href="https://supermacs.ie/"',
+  'href="https://supermacs.ie/feed/"',
+  'href="https://supermacs.ie/comments/feed/"',
+  'href="https://supermacs.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsupermacs.ie%2F"',
+  'href="https://supermacs.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsupermacs.ie%2F&#038;format=xml"',
+  'href="https://supermacs.ie/wp-json/"',
+  'href="https://supermacs.ie/wp-json/wp/v2/pages/89820"',
+  'href="https://supermacs.ie/xmlrpc.php?rsd"',
+  'href="https://supermacs.ie/wp-content/uploads/2026/11/cropped-supermacs_S-01-scaled-1-32x32.png"',
+  'href="https://supermacs.ie/wp-content/uploads/2026/11/cropped-supermacs_S-01-scaled-1-192x192.png"',
+  'href="https://supermacs.ie/wp-content/uploads/2026/11/cropped-supermacs_S-01-scaled-1-180x180.png"',
+  'href="https://supermacs.ie/about-supermacs/"',
+  'href="https://supermacs.ie/supermacs-food/"',
+  'href="https://supermacs.ie/supersubs/"',
+  'href="https://supermacs.ie/supermacs-gift-cert/"',
+  'href="https://supermacs.ie/stores/"',
+  'href="https://supermacs.ie/careers/"',
+  'href="https://supermacs.ie/restaurant-careers/"',
+  'href="https://supermacs.ie/careers-management-head-office/"',
+  'href="https://supermacs.ie/retail-forecourt-careers/"',
+  'href="https://supermacs.ie/corporate-office/"',
+  'href="https://supermacs.ie/corporate-and-party-orders/"',
+  'href="https://supermacs.ie/franchising/"',
+  'href="https://supermacs.ie/supermacs-school-tours/"',
+  'href="https://supermacs.ie/stores/drive-thru-stores-near-me/"'
 ]
-https://www.fiveguys.co.uk/menu/ 200 https://www.fiveguys.co.uk/menu/ len=143692 title=Five Guys Menu | Fresh Burgers, Fries, Shakes &amp; More!
- hrefs [
-  'href="https://www.fiveguys.co.uk/menu/"',
-  'href="https://www.fiveguys.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.co.uk%2Fmenu%2F"',
-  'href="https://www.fiveguys.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fiveguys.co.uk%2Fmenu%2F&#038;format=xml"',
-  'href="https://www.fiveguys.co.uk/menu/burgers/"',
-  'href="https://www.fiveguys.co.uk/menu/fries/"',
-  'href="https://www.fiveguys.co.uk/menu/shakes/"',
-  'href="https://www.fiveguys.co.uk/menu/dogs/"',
-  'href="https://www.fiveguys.co.uk/menu/sandwiches/"',
-  'href="https://www.fiveguys.co.uk/menu/drinks/"',
-  'href="https://www.fiveguys.co.uk/menu/toppings/"',
-  'href="#icon-menu"',
-  'href="https://www.fiveguys.co.uk/menu/breakfast-menu/"',
-  'href="https://www.fiveguys.co.uk/wp-content/uploads/sites/30/2026/07/FGUK_FOH_kids-menu_price-update_standard-LH_A4_20251007.pdf"'
+[
+  'href="/static/favicon-64x64.png"',
+  'href="/"',
+  'href="/_next/static/css/6000ddefd3dc7f92.css"',
+  'href="/our-menu"',
+  'href="/kfc-deals"',
+  'href="/kfc-near-me"',
+  'href="/about-kfc"',
+  'href="/order-online"',
+  'href="/account/login"',
+  'href="/order-online/your-order"',
+  'href="/?localise"',
+  'href="/kfc-avengers-doomsday-range"',
+  'href="/kfc-christmas"',
+  'href="/kwench"',
+  'href="/kfc-dips-range"',
+  'href="/kentucky-savers"',
+  'href="/our-menu/burgers"',
+  'href="/our-menu/box-meals"',
+  'href="/our-menu/buckets-for-one"',
+  'href="/our-menu/kfc-sharing-buckets"',
+  'href="/developments"',
+  'href="/rewards-offers"',
+  'href="/terms-conditions"',
+  'href="/tax-strategy"',
+  'href="/modern-slavery-act"'
 ]
+kfc menu next {"props":{"pageProps":{"data":{"meta":[{"data":{"content":"GTM-N5FCZTC"},"component":"google_tag_manager"},{"data":{"name":"google-site-verification","content":"qQwDIyZX6_9BVP7SBx0_j3F5OzcAQss9JE3miLuImgs"},"component":"meta_google_verification_code"},{"data":{"name":"title","content":"KFC | Our Men [
+  '"url":"https://www.facebook.com/KFC.uk"',
+  '"url":"https://twitter.com/KFC_UKI"',
+  '"url":"https://www.instagram.com/kfc_uki/?hl=en"',
+  '"url":"https://www.snapchat.com/add/KFC_UKI"',
+  '"url":"https://www.youtube.com/user/KFCRESTAURANTS"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-07/W7_26_WEB_KWENCH_HEADER_UK_2000X450.jpg?VersionId=5hTc7csukeoyylpqwEaR8zQnEVVXQ0hK"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-07/W7_26_WEB_KWENCH_HEADER_UK_800X800.jpg?VersionId=TC3lhBU09F.wI8A5RyYBWqMikz5u6sK8"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/WHATS-NEW-BBQ-ON-THE-MENU-CATEGORY-IMAGE-1200X800PX.jpg?VersionId=nEfDXKmQ1JkFWszUrQXM2yNBU667srC2"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-CHICKEN-FILLET-ROLL-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=.bDDQEg1Pme1flIL1P_925t1RSkoJRx6"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-SHARING-BUCKET-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=ZoV2NhU8k.oUjixJwEpeyXra4YlAVUqP"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-BOX-MEAL-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=53A.H09O_ZC8RSStzfi3wbVSvv7HDEq4"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-BURGERS-CATEGORY-IMAGE-1200X800PX.jpg?VersionId=paWxqrUKIz93I_jjaMp5FzSLuV0yGGl_"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-BUCKETS-FOR-ONE-CATEGORY-IMAGE-1200X800PX.jpg?VersionId=qNdzuBLsmGeCOXACYnH_bv0iCOrOkw1L"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-TWISTER-WRAPS-CATEGORY-IMAGE-1200X800PX.jpg?VersionId=ErOL5KH3iYg9m1WMru6KaScucC5GijE4"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-RICE-BOWLS-CATEOGRY-IMAGE---1200X800PX.jpg?VersionId=gG7tnizvsLLDwlJNwG6GEGqK2eqhJhFd"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-VEGAN-BURGER-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=SuOD5_OIBXgD2kYLAjM6DDKQgeYqtBX_"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/JUST-CHICKEN-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=OXPquyIRqFt89HWJWDBonNwoKyHNfIbO"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/SIDES-AND-DIPS-CATEGORY-IMAGE---1200x800PX.jpg?VersionId=J8lNOcsI1.kZX1Wl..h6XcsN1oXimkrD"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-DRINKS-V2-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=kwJNsUCk_eprI7r1maa8nIIADs64SWUx"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KENTUCKY-SAVERS-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=wvw2hEml.Rfdi33fCuWa3pzanP2q0G8M"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-KIDS-BOXES-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=QoKYH.i8TORBlbhRzS8x46ou.dUxBuNR"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-SWEET-TREATS-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=TBK06_v.IDC9bM27bwPjmcsHkx8hnEUB"',
+  '"url":"https://brand-uk.assets.kfc.co.uk/2026-06/KFC-FIND-A-KFC-CATEGORY-IMAGE---1200X800PX.jpg?VersionId=pv9rVdrtFypsmxH_SdwXbCa_pQy3c_uM"'
+]
+https://www.kfc.ie/menu 200 https://www.kfc.ie/our-menu len=141870 title=KFC | Our Menu
+https://www.dominos.ie/ 403 https://www.dominos.ie/ len=6318 title=Dominos Not Available In Your Location
+https://www.dominos.ie/menu-pizza 403 https://www.dominos.ie/menu-pizza len=6318 title=Dominos Not Available In Your Location
