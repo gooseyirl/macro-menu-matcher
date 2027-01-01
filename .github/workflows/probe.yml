@@ -1,0 +1,27 @@
+name: Probe allergen PDFs
+on:
+  push:
+    branches: [claude/project-thread-ejoxcx]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - run: |
+          mkdir -p probe; cd probe
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          curl -s -L -A "$UA" -o d.pdf https://dominos.a.bigcontent.io/v1/static/allergen_leafletdec26
+          curl -s -L -A "$UA" -o f.pdf https://media.fiveguys.com/uk/2026/01/EURO-FGI-FOH12-Nutritional-information-EN-V091025-combined.pdf
+          pdftotext -bbox d.pdf dominos-allergens.bbox.html
+          pdftotext -bbox -f 1 -l 1 f.pdf fiveguys-p1.bbox.html
+          pdftotext -layout -f 1 -l 1 f.pdf fiveguys-p1.txt
+          pdfinfo f.pdf > fiveguys-info.txt
+          rm -f *.pdf
+          curl -s -L -A "$UA" https://supermacs.ie/nutritional-information/ | grep -oiE 'href="[^"]*(allergen|pdf)[^"]*"' | sort -u > supermacs-links.txt || true
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add probe; git commit -qm "probe allergen pdfs" && git push
