@@ -1,5 +1,6 @@
 // Leon: the site's public Sanity CMS. Only items linked from a current menu.
 import { sanity } from '../lib.mjs';
+import { allergensFrom } from '../allergens.mjs';
 
 export const chain = 'Leon';
 export const source = 'https://leon.co/menu/';
@@ -27,6 +28,7 @@ export async function fetchItems() {
         carbs: d.nutritionInfo.carb,
         fat: d.nutritionInfo.fat,
         fibre: d.nutritionInfo.fibre ?? null,
-        glutenFree: !(d.allergens || []).some(a => /^gluten/i.test(a || '')),
+        // Leon tags the allergens an item contains; the rest aren't in it.
+        allergens: allergensFrom((d.allergens || []).filter(Boolean).map(a => [a, 2]), { allKnown: true }),
     }));
 }

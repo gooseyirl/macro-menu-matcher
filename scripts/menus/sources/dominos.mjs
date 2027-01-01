@@ -2,12 +2,16 @@
 // Pizzas: per slice, standard mozzarella, Classic and Thin & Crispy crusts in
 // Medium and Large, plus the gluten-free and Cheeky Little pizzas.
 // Sides and desserts: per product as sold.
-import { pdfText, splitRow } from '../lib.mjs';
+import { get, pdfText, pdfBbox, splitRow } from '../lib.mjs';
+import { parseMatrix, matchName } from '../matrix.mjs';
 
 export const chain = "Domino's";
 export const source = 'https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition';
 const PIZZAS = 'https://dominos.a.bigcontent.io/v1/static/nutrition_pizzas';
 const SIDES = 'https://dominos.a.bigcontent.io/v1/static/nutrition_sides-and-desserts';
+// The allergen guide is renamed each campaign, so look for the link first.
+const ALLERGEN_GUIDE = 'https://dominos.a.bigcontent.io/v1/static/allergen_leafletdec26';
+
 
 const SIZES = ['Personal', 'Small', 'Medium', 'Large'];
 const CRUSTS = /^(Classic Crust|Italian Style Crust|Dou?o?ble Decadence|Stuffed Crust|Thin & Crispy Crust)$/;
@@ -28,9 +32,9 @@ function parsePizzas(text) {
             if (nums.length < 20) continue;
             const name = title(m[1].replace(/\s{2,}.*$/, ''));
             if (/^GF /.test(name)) {
-                out.push({ item: `${name.slice(3)} — GF base, ${m[2].toLowerCase()} (per slice)`, ...macros(nums.slice(10)), glutenFree: true });
+                out.push({ item: `${name.slice(3)} — GF base, ${m[2].toLowerCase()} (per slice)`, ...macros(nums.slice(10)), pizza: name.slice(3), gf: true });
             } else if (m[2] === 'Personal' && / - /.test(name)) {
-                out.push({ item: `Cheeky Little ${name.replace(/ - (.*)$/, (_, c) => ` — ${c.toLowerCase()}`)} (whole pizza)`, ...macros(nums.slice(0, 10)), glutenFree: false });
+                out.push({ item: `Cheeky Little ${name.replace(/ - (.*)$/, (_, c) => ` — ${c.toLowerCase()}`)} (whole pizza)`, ...macros(nums.slice(0, 10)) });
             }
         }
 
@@ -70,7 +74,7 @@ function parsePizzas(text) {
                     out.push({
                         item: `${name} — ${r.size.toLowerCase()} ${crust} (per slice)`,
                         ...macros(r.nums.slice(10)),
-                        glutenFree: false,
+                        pizza: name, crust,
                     });
                 }
             });
@@ -91,12 +95,43 @@ function parseSides(text) {
     return out;
 }
 
-export async function fetchItems() {
-    const [pizzas, sides] = await Promise.all([pdfText(PIZZAS), pdfText(SIDES)]);
-    const p = parsePizzas(pizzas);
-    if (p.length < 20) throw new Error(`only ${p.length} pizzas read from the PDF`);
-    return [...p, ...parseSides(sides).filter(s => !/ UK$/.test(s.item))]
-        .map(i => ({ ...i, item: i.item.replace(/ IRL$/, '') }));
+// Allergens from the guide's matrix. Pizzas list toppings only, so the
+// crust's allergens are added; gluten-free pizzas include their base. An item
+// the guide doesn't name is left unknown.
+function addAllergens(items, rows) {
+    const find = (name, section) => rows.find(r => section.test(r.section) && matchName(r.name) === matchName(name));
+    const or = (a, b) => a && b && Object.fromEntries(Object.keys(a).map(k => [k, Math.max(a[k], b[k])]));
+    const BASE = { 'classic crust': 'Classic Crust DOUGH', 'thin & crispy': 'Thin & Crispy' };
+    return items.map(({ pizza, crust, gf, ...i }) => {
+        let row;
+        if (gf) row = find(`Gluten Free ${pizza}`, /gluten free/i)?.allergens;
+        else if (pizza) row = or(find(pizza, /^(italianos )?pizzas$/i)?.allergens, find(BASE[crust], /bases/i)?.allergens);
+        else row = find(i.item, /sides|dips|wraps|desserts/i)?.allergens;
+        return { ...i, allergens: row ?? {} };
+    });
 }
 
-export { parsePizzas, parseSides };
+async function allergenRows() {
+    try {
+        let url = ALLERGEN_GUIDE;
+        try {
+            const page = await get(source);
+            url = page.match(/https:\/\/dominos\.a\.bigcontent\.io\/v1\/static\/allergen[\w-]*/i)?.[0] ?? url;
+        } catch { /* use the last known guide */ }
+        return parseMatrix(await pdfBbox(url));
+    } catch (err) {
+        console.warn(`Domino's allergen guide: ${err.message}`);
+        return [];
+    }
+}
+
+export async function fetchItems() {
+    const [pizzas, sides, rows] = await Promise.all([pdfText(PIZZAS), pdfText(SIDES), allergenRows()]);
+    const p = parsePizzas(pizzas);
+    if (p.length < 20) throw new Error(`only ${p.length} pizzas read from the PDF`);
+    const items = [...p, ...parseSides(sides).filter(s => !/ UK$/.test(s.item))]
+        .map(i => ({ ...i, item: i.item.replace(/ IRL$/, '') }));
+    return addAllergens(items, rows);
+}
+
+export { parsePizzas, parseSides, addAllergens };

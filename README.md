@@ -2,8 +2,9 @@
 
 A static site (GitHub Pages) for filtering fast food menu items by nutritional macros — calories, protein, carbohydrates, fat, and fibre.
 
-- **Main page**: Filter across all restaurants with Min/Max sliders per macro and restaurant checkboxes
-- **Gluten-free page**: Browse and filter items made without gluten-containing ingredients
+- Pick one restaurant and see its whole menu.
+- **Add filter**: a macro (kcal, protein, carbs, fat, fibre) with Max or Min and a number, or allergens to avoid. Items the restaurant says "may contain", or where its data doesn't say, are shown under "Check with staff first" (or hidden with the strict box).
+- The page remembers the restaurant and filters (localStorage).
 
 ---
 
@@ -21,7 +22,7 @@ const menuData = [
     carbs: 45,
     fat: 25,
     fibre: 3,
-    glutenFree: false
+    allergens: { gluten: 2, crustaceans: 0, eggs: 0, fish: 0, peanuts: 0, soya: 2, milk: 2, nuts: 0, celery: 0, mustard: 2, sesame: 2, sulphites: 2, lupin: 0, molluscs: 0 }
   },
   // ...
 ];
@@ -36,9 +37,9 @@ const menuData = [
 | `carbs` | number | g | Total carbohydrates |
 | `fat` | number | g | Total fat |
 | `fibre` | number | g | Dietary fibre |
-| `glutenFree` | boolean | — | `true` if made without gluten-containing ingredients per official allergen info |
+| `allergens` | object | — | The 14 declared allergens: `2` contains, `1` may contain, `0` not listed by the chain. A missing key means the chain's data doesn't say (unknown). |
 
-**Note on `glutenFree`**: This flag means the item contains no gluten ingredients according to the chain's allergen data. It does **not** mean certified gluten-free — cross-contamination from shared kitchens is possible. See the disclaimer on the gluten-free page.
+**Note on `allergens`**: `0` only means the chain doesn't list it. Cross-contamination in shared kitchens is always possible, and the page says so.
 
 ---
 
@@ -68,7 +69,7 @@ Rules (`scripts/menus/update.mjs`):
 
 - If a chain's fetch fails or returns fewer than 5 usable items, its old items are kept and the run summary shows ❌.
 - Items under 10 kcal (water, diet drinks) are left out, and so is any item whose protein, carbs and fat don't roughly add up to its calories (bad data on the source).
-- `glutenFree` comes from the chain's allergen data where it has it (KFC, Leon, Nando's, Domino's GF bases), otherwise it is carried over from the previous entry of the same name, else `false`.
+- `allergens` come from the chain's own data: Burger King, Leon (Sanity CMS), KFC, Nando's (menu data), Domino's and Five Guys (allergen matrix in their PDFs, read by word position in `scripts/menus/matrix.mjs`; Domino's pizzas = toppings + crust; Five Guys burgers = their parts). Items a chain's data doesn't cover stay unknown (`{}`). Supermac's publishes no allergens we can read.
 - Every run writes a results table to the workflow's summary page.
 
 Test locally with `node scripts/menus/update.mjs --dry-run` (or `--only=KFC`).
@@ -108,7 +109,7 @@ These can't be read by the nightly run:
 1. Visit the nutrition page for the restaurant
 2. Find each item listed for that chain in `data.js`
 3. Update `kcal`, `protein`, `carbs`, `fat`, `fibre` to match current values
-4. Check allergen info and update `glutenFree` if needed
+4. Check allergen info and update `allergens` if needed (leave out any you can't confirm)
 5. Add any significant new menu items
 
 ---
@@ -139,13 +140,11 @@ Version is set in `version.js` and displayed in the footer of both pages.
 
 ```
 macro-menu-matcher/
-├── index.html          # Main macro filter page
-├── gluten-free.html    # Gluten-free reference page
+├── index.html          # The page
 ├── style.css           # Shared styles
 ├── data.js             # All menu data
-├── filters.js          # Shared slider/filter logic
-├── app.js              # Main page JS
-├── gluten-free.js      # Gluten-free page JS
+├── filters.js          # Filter rules (no page code, testable in Node)
+├── app.js              # Restaurant picker, Add filter, results
 ├── version.js          # Version string
 ├── .github/workflows/update-menus.yml  # nightly menu update
 └── scripts/

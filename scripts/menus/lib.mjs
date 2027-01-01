@@ -81,3 +81,12 @@ export function splitRow(line) {
     const nums = m[2].replace(/<\s+/g, '<').trim().split(/\s+/);
     return { label: (m[1] || '').trim(), nums };
 }
+
+// Downloads a PDF and returns pdftotext's -bbox HTML (every word with its box).
+export async function pdfBbox(url) {
+    const { execFileSync } = await import('node:child_process');
+    const res = await fetchRetry(url, { headers: { 'User-Agent': UA }, timeout: 120_000 });
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.subarray(0, 5).toString() !== '%PDF-') throw new Error(`not a PDF: ${url}`);
+    return execFileSync('pdftotext', ['-bbox', '-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
+}

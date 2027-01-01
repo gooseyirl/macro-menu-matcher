@@ -1,6 +1,10 @@
 // Burger King Ireland: the site's public Sanity CMS. Walks the live "BK Menu"
 // document so only items on the current menu are kept.
 import { sanity } from '../lib.mjs';
+import { allergensFrom } from '../allergens.mjs';
+
+// BK's codes: 0 = no, 1 = may contain, 2 and 3 = contains. BK has no molluscs field.
+const bkLevel = v => (v >= 2 ? 2 : v === 1 ? 1 : v === 0 ? 0 : null);
 
 export const chain = 'Burger King';
 export const source = 'https://www.burgerking.ie/menu';
@@ -42,6 +46,9 @@ export async function fetchItems() {
                 carbs: n.carbohydrates,
                 fat: n.fat,
                 fibre: n.fiber ?? null,
+                allergens: d.allergens
+                    ? allergensFrom(Object.entries(d.allergens).filter(([k]) => k !== '_type').map(([k, v]) => [k, bkLevel(v)]))
+                    : undefined,
             };
         });
 }
