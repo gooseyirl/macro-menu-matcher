@@ -284,7 +284,7 @@ function itemCard({ item, flags }, highlighted) {
     // Link to the item on the restaurant's site (or its menu when items have no page).
     if (/^https:\/\//.test(item.url || '')) {
         const shared = sharedUrls.has(item.url);
-        const link = el('a', 'item-link', shared ? `See the menu on ${item.chain}'s website` : `View on ${item.chain}'s website`);
+        const link = el('a', 'item-link', shared ? `See it on the ${item.chain} menu` : `View on the ${item.chain} website`);
         link.href = item.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
