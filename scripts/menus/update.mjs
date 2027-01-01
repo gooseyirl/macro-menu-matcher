@@ -88,6 +88,7 @@ export function normalise(rows, previous) {
             fat: r1(fat),
             fibre: fibre === null ? null : r1(fibre),
             allergens: cleanAllergens(row.allergens),
+            url: /^https:\/\/[^\s"'<>]+$/.test(row.url || '') ? row.url : null,
         });
     }
     out.sort((a, b) => a.item.localeCompare(b.item));
@@ -102,6 +103,7 @@ function render(chains) {
         '// allergens: the 14 declared allergens, 2 = contains, 1 = may contain (cross-contact),',
         '//            0 = not listed by the chain. A missing allergen = the chain\'s data doesn\'t say.',
         '//            Cross-contamination is always possible in fast food kitchens.',
+        '// url: the item\'s page on the chain\'s website, or its menu page when items have none.',
         '//',
         '// Chains with a fetcher in scripts/menus/sources/ are rewritten every night by',
         '// the "Update menus" workflow (node scripts/menus/update.mjs). Edit the others by hand.',
@@ -116,7 +118,7 @@ function render(chains) {
             lines.push(
                 `    { chain: ${JSON.stringify(chain)}, item: ${JSON.stringify(it.item)}, ` +
                 `kcal: ${f('kcal')}, protein: ${f('protein')}, carbs: ${f('carbs')}, ` +
-                `fat: ${f('fat')}, fibre: ${f('fibre')}, allergens: { ${Object.entries(it.allergens || {}).map(([k, v]) => `${k}: ${v}`).join(', ')} } },`
+                `fat: ${f('fat')}, fibre: ${f('fibre')}, allergens: { ${Object.entries(it.allergens || {}).map(([k, v]) => `${k}: ${v}`).join(', ')} }, url: ${JSON.stringify(it.url ?? null)} },`
             );
         }
         lines.push('');
@@ -145,6 +147,8 @@ async function main() {
             const before = new Map(previous.map(p => [p.item, JSON.stringify(p)]));
             const changed = items.filter(i => before.get(i.item) !== JSON.stringify({ chain: src.chain, ...i })).length;
             const removed = previous.filter(p => !items.some(i => i.item === p.item)).length;
+            // No page of its own: link the chain's menu.
+            for (const i of items) i.url ??= src.menu ?? src.source;
             byChain.set(src.chain, items.map(i => ({ chain: src.chain, ...i })));
             if (!chainOrder.includes(src.chain)) chainOrder.push(src.chain);
             notes.set(src.chain, `Source: ${src.source} (updated automatically)`);

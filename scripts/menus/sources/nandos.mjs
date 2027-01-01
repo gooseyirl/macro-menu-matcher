@@ -7,6 +7,7 @@ const level = p => (p === 'YES' ? 2 : p === 'NO' ? 0 : p ? 1 : null);
 
 export const chain = "Nando's";
 export const source = 'https://www.nandos.ie/food/menu/';
+export const menu = source; // one page, no page per item
 
 const g = mg => (mg === null || mg === undefined ? null : mg / 1000);
 

@@ -3,6 +3,7 @@ import { get, decodeHtml } from '../lib.mjs';
 
 export const chain = "Supermac's";
 export const source = 'https://supermacs.ie/nutritional-information/';
+export const menu = 'https://supermacs.ie/supermacs-food/';
 
 export async function fetchItems() {
     const html = await get(source);

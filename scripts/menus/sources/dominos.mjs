@@ -7,6 +7,7 @@ import { parseMatrix, matchName } from '../matrix.mjs';
 
 export const chain = "Domino's";
 export const source = 'https://corporate.dominos.ie/about-us/our-food/allergens-and-nutrition';
+export const menu = 'https://www.dominos.ie/menu';
 const PIZZAS = 'https://dominos.a.bigcontent.io/v1/static/nutrition_pizzas';
 const SIDES = 'https://dominos.a.bigcontent.io/v1/static/nutrition_sides-and-desserts';
 // The allergen guide is renamed each campaign, so look for the link first.
