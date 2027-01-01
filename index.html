@@ -14,12 +14,16 @@
         </header>
 
         <main>
-            <section class="panel" aria-labelledby="restaurant-label">
-                <h2 class="section-label" id="restaurant-label">Restaurant</h2>
-                <div id="chain-picker" role="radiogroup" aria-labelledby="restaurant-label">
+            <section id="home-screen" aria-labelledby="home-label">
+                <h2 class="section-label" id="home-label">Choose a restaurant</h2>
+                <ul id="chain-list" class="chain-cards">
                     <!-- populated by app.js -->
-                </div>
+                </ul>
             </section>
+
+            <div id="menu-screen" hidden>
+            <a href="#" class="back-link" id="back-link">← All restaurants</a>
+            <h2 id="menu-title" class="menu-title" tabindex="-1"></h2>
 
             <section class="panel" aria-labelledby="filters-label">
                 <div class="filters-head">
@@ -49,6 +53,7 @@
                 <p id="chain-note" class="chain-note"></p>
                 <div id="results-list"></div>
             </section>
+            </div>
         </main>
     </div>
 

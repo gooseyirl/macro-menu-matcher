@@ -2,7 +2,7 @@
 
 A static site (GitHub Pages) for filtering fast food menu items by nutritional macros — calories, protein, carbohydrates, fat, and fibre.
 
-- Pick one restaurant and see its whole menu.
+- The first screen lists the restaurants. Pick one to open its whole menu with the filters (`#kfc` style links, so Back works and a restaurant can be linked directly).
 - **Add filter**: a macro (kcal, protein, carbs, fat, fibre) with Max or Min and a number, or allergens to avoid. Items the restaurant says "may contain", or where its data doesn't say, are shown under "Check with staff first" (or hidden with the strict box).
 - The page remembers the restaurant and filters (localStorage).
 
