@@ -31,24 +31,57 @@ const sharedUrls = (() => {
 })();
 const list = keys => keys.map(k => ALLERGEN_NAMES[k]).join(', ');
 
-// ── Restaurant picker ────────────────────────────────────────────────────────
+// ── Screens: restaurants first, then one restaurant's menu ───────────────────
 
-const picker = document.getElementById('chain-picker');
+const slugOf = c => c.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const chainList = document.getElementById('chain-list');
 chains.forEach(chain => {
-    const label = el('label', 'chain-option');
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'chain';
-    input.value = chain;
-    input.checked = chain === state.chain;
-    input.addEventListener('change', () => {
-        state.chain = chain;
-        saveState();
-        render();
-    });
-    label.append(input, el('span', '', chain));
-    picker.appendChild(label);
+    const items = menuData.filter(i => i.chain === chain);
+    const withInfo = items.filter(hasAllergenInfo).length;
+    const li = el('li');
+    const a = el('a', 'chain-card');
+    a.href = '#' + slugOf(chain);
+    a.append(
+        el('span', 'chain-name', chain),
+        el('span', 'chain-meta', `${items.length} items`),
+        el('span', 'chain-meta' + (withInfo ? '' : ' warn'),
+            withInfo === items.length ? 'Allergens for every item'
+                : withInfo ? `Allergens for ${withInfo} of ${items.length} items` : 'No allergen info'),
+    );
+    li.appendChild(a);
+    chainList.appendChild(li);
 });
+
+let onHome = false, cameFromHome = false;
+
+function route() {
+    const chain = chains.find(c => slugOf(c) === location.hash.slice(1));
+    document.getElementById('home-screen').hidden = !!chain;
+    document.getElementById('menu-screen').hidden = !chain;
+    if (!chain) {
+        document.title = 'Macro Menu Matcher';
+        onHome = true;
+        return;
+    }
+    cameFromHome = onHome;
+    onHome = false;
+    const changed = state.chain !== chain;
+    state.chain = chain;
+    saveState();
+    document.title = `${chain} · Macro Menu Matcher`;
+    const title = document.getElementById('menu-title');
+    title.textContent = chain;
+    render();
+    if (changed || document.activeElement === document.body) { window.scrollTo(0, 0); title.focus({ preventScroll: true }); }
+}
+
+document.getElementById('back-link').addEventListener('click', e => {
+    e.preventDefault();
+    // Came from the list in this visit: go back, so the browser's Back stays tidy.
+    if (cameFromHome) history.back();
+    else location.hash = '';
+});
+window.addEventListener('hashchange', route);
 
 // ── Filters ──────────────────────────────────────────────────────────────────
 
@@ -209,8 +242,8 @@ function render() {
     const narrowed = state.filters.some(f => f.type === 'allergens' ? f.avoid.length : f.value !== null);
 
     document.getElementById('results-heading').textContent = narrowed
-        ? `${state.chain}: ${shown} of ${items.length} items`
-        : `${state.chain}: all ${items.length} items`;
+        ? `${shown} of ${items.length} items`
+        : `All ${items.length} items`;
 
     const withInfo = items.filter(hasAllergenInfo).length;
     const note = document.getElementById('chain-note');
@@ -274,7 +307,7 @@ function itemCard({ item, flags }, highlighted) {
         const unknown = keys.filter(k => a[k] === undefined);
         const none = keys.filter(k => a[k] === 0);
         const parts = [contains.length ? `Contains: ${list(contains)}.`
-            : unknown.length ? `No ${list(none).toLowerCase()} listed.` : 'No allergens listed.'];
+            : unknown.length ? `No ${list(none).toLowerCase()} listed.` : may.length ? 'Contains: none listed.' : 'No allergens listed.'];
         if (may.length) parts.push(`May contain: ${list(may)}.`);
         if (unknown.length) parts.push(unknown.length > 6 ? `${item.chain} doesn't say about the other allergens.` : `Not stated: ${list(unknown)}.`);
         info.textContent = parts.join(' ');
@@ -295,4 +328,4 @@ function itemCard({ item, flags }, highlighted) {
 }
 
 renderFilters();
-render();
+route();

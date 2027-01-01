@@ -24,15 +24,17 @@ header h1::before { content:"🍔 " / ""; }
 .section-label { font-family:"Fredoka",sans-serif; font-weight:600; font-size:1rem; color:var(--accent-dark); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
 .hint { color:var(--text-secondary); font-size:.95rem; margin-bottom:12px; }
 
-/* Restaurant picker: pills that act as radio buttons */
-#chain-picker { display:flex; flex-wrap:wrap; gap:8px; }
-.chain-option { position:relative; }
-.chain-option input { position:absolute; opacity:0; inset:0; cursor:pointer; }
-.chain-option span { display:inline-block; padding:6px 16px; border:2px solid var(--border); border-radius:999px; background:#fff; font-weight:700; font-size:.95rem; }
-.chain-option:hover span { border-color:var(--accent); }
-.chain-option input:checked + span { background:#ffedd5; border-color:var(--accent); color:var(--accent-dark); }
-.chain-option input:checked + span::before { content:"✓ "; }
-.chain-option input:focus-visible + span { outline:3px solid #1d4ed8; outline-offset:2px; }
+/* Restaurant list (first screen) */
+.chain-cards { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+.chain-card { display:flex; flex-direction:column; gap:2px; background:var(--surface); border:2px solid var(--border); border-radius:var(--radius); padding:18px 20px; color:var(--text); text-decoration:none; box-shadow:0 4px 0 var(--border); position:relative; }
+.chain-card::after { content:"→" / ""; position:absolute; right:18px; top:16px; font-size:1.4rem; color:var(--accent); }
+.chain-card:hover { border-color:var(--accent); box-shadow:0 4px 0 var(--accent); }
+.chain-name { font-family:"Fredoka",sans-serif; font-weight:600; font-size:1.35rem; color:var(--accent-dark); padding-right:28px; }
+.chain-meta { color:var(--text-secondary); font-size:.95rem; }
+.chain-meta.warn { color:#78350f; font-weight:700; }
+.back-link { display:inline-block; font-weight:700; color:var(--accent-dark); text-decoration:underline; text-underline-offset:3px; margin-bottom:6px; padding:4px 0; }
+.menu-title { font-family:"Fredoka",sans-serif; font-weight:600; font-size:2rem; color:var(--text); margin-bottom:14px; }
+.menu-title:focus { outline:none; }
 
 /* Filters */
 .filters-head { display:flex; justify-content:space-between; align-items:baseline; }
