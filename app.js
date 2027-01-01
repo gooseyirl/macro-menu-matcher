@@ -23,6 +23,12 @@ const el = (tag, cls, text) => {
     if (text !== undefined) e.textContent = text;
     return e;
 };
+// URLs used by more than one item are a menu page, not the item's own page.
+const sharedUrls = (() => {
+    const seen = new Set(), shared = new Set();
+    for (const i of menuData) { if (!i.url) continue; const k = i.chain + ' ' + i.url; if (seen.has(k)) shared.add(i.url); seen.add(k); }
+    return shared;
+})();
 const list = keys => keys.map(k => ALLERGEN_NAMES[k]).join(', ');
 
 // ── Restaurant picker ────────────────────────────────────────────────────────
@@ -274,6 +280,17 @@ function itemCard({ item, flags }, highlighted) {
         info.textContent = parts.join(' ');
     }
     card.appendChild(info);
+
+    // Link to the item on the restaurant's site (or its menu when items have no page).
+    if (/^https:\/\//.test(item.url || '')) {
+        const shared = sharedUrls.has(item.url);
+        const link = el('a', 'item-link', shared ? `See the menu on ${item.chain}'s website` : `View on ${item.chain}'s website`);
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.append(el('span', 'visually-hidden', ' (opens in a new tab)'));
+        card.appendChild(link);
+    }
     return card;
 }
 

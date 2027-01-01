@@ -4,6 +4,7 @@ import { allergensFrom } from '../allergens.mjs';
 
 export const chain = 'Leon';
 export const source = 'https://leon.co/menu/';
+export const menu = source;
 
 export async function fetchItems() {
     const menus = await sanity('m6cxd6zv', 'production',
@@ -20,7 +21,7 @@ export async function fetchItems() {
 
     const items = await sanity('m6cxd6zv', 'production',
         `*[_type=="menuItem" && _id in ${JSON.stringify([...refs])} && defined(nutritionInfo.kcal)]` +
-        '{"name":mainInformation.name, nutritionInfo, "allergens":allergens[]->slug.current}');
+        '{"name":mainInformation.name, "slug":mainInformation.slug.current, nutritionInfo, "allergens":allergens[]->slug.current}');
     return items.map(d => ({
         item: d.name,
         kcal: d.nutritionInfo.kcal,
@@ -28,6 +29,7 @@ export async function fetchItems() {
         carbs: d.nutritionInfo.carb,
         fat: d.nutritionInfo.fat,
         fibre: d.nutritionInfo.fibre ?? null,
+        url: d.slug ? `https://leon.co/menu/${encodeURIComponent(d.slug)}/` : null,
         // Leon tags the allergens an item contains; the rest aren't in it.
         allergens: allergensFrom((d.allergens || []).filter(Boolean).map(a => [a, 2]), { allKnown: true }),
     }));

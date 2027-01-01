@@ -8,6 +8,7 @@ const bkLevel = v => (v >= 2 ? 2 : v === 1 ? 1 : v === 0 ? 0 : null);
 
 export const chain = 'Burger King';
 export const source = 'https://www.burgerking.ie/menu';
+export const menu = source;
 
 export async function fetchItems() {
     const docs = await sanity(
@@ -46,6 +47,7 @@ export async function fetchItems() {
                 carbs: n.carbohydrates,
                 fat: n.fat,
                 fibre: n.fiber ?? null,
+                url: `https://www.burgerking.ie/menu/item-${d._id}`,
                 allergens: d.allergens
                     ? allergensFrom(Object.entries(d.allergens).filter(([k]) => k !== '_type').map(([k, v]) => [k, bkLevel(v)]))
                     : undefined,
