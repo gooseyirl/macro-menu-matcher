@@ -69,7 +69,7 @@ Rules (`scripts/menus/update.mjs`):
 
 - If a chain's fetch fails or returns fewer than 5 usable items, its old items are kept and the run summary shows ❌.
 - Items under 10 kcal (water, diet drinks) are left out, and so is any item whose protein, carbs and fat don't roughly add up to its calories (bad data on the source).
-- `allergens` come from the chain's own data: Burger King, Leon (Sanity CMS), KFC, Nando's (menu data), Domino's and Five Guys (allergen matrix in their PDFs, read by word position in `scripts/menus/matrix.mjs`; Domino's pizzas = toppings + crust; Five Guys burgers = their parts). Items a chain's data doesn't cover stay unknown (`{}`). Supermac's publishes no allergens we can read.
+- `allergens` come from the chain's own data: Burger King, Leon (Sanity CMS), KFC, Nando's (menu data), Domino's and Five Guys (allergen matrix in their PDFs, read by word position in `scripts/menus/matrix.mjs`; Domino's pizzas = toppings + crust; Five Guys burgers = their parts). Supermac's from its allergen guide PDF (linked from its food page), matched to each nutrition item by hand in `ALLERGEN_ROWS`. Items a chain's data doesn't cover stay unknown (`{}`).
 - Every run writes a results table to the workflow's summary page.
 
 Test locally with `node scripts/menus/update.mjs --dry-run` (or `--only=KFC`).
